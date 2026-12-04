@@ -1,0 +1,24 @@
+bibentry(
+  bibtype = "Article",
+  header = "To cite villager in publications use:",
+  title = "{villager}: A framework for designing and executing agent-based models in {R}",
+  author = c(
+    person("Thomas", "Thelen"),
+    person("Marcus", "Thomson"),
+    person("Gerardo", "Aldana"),
+    person("Toni", "Gonzalez")
+  ),
+  journal = "Journal of Open Source Software",
+  year = "2022",
+  volume = "7",
+  number = "79",
+  pages = "4562",
+  doi = "10.21105/joss.04562",
+  url = "https://doi.org/10.21105/joss.04562",
+  textVersion = paste(
+    "Thelen, T., Thomson, M., Aldana, G., & Gonzalez, T. (2022).",
+    "villager: A framework for designing and executing agent-based models in R.",
+    "Journal of Open Source Software, 7(79), 4562.",
+    "https://doi.org/10.21105/joss.04562"
+  )
+)
