@@ -225,6 +225,25 @@ In the examples above, the default properties of agents and resources were used.
 - Multi-village simulation: Example on how to move agents and resources between villages
 - Extended resources: Extending resources to cover more complex cases
 
+## Citing villager
+
+If you use villager in your research, please cite the paper published in the Journal of Open Source Software. Running `citation("villager")` in R prints the same reference.
+
+> Thelen, T., Thomson, M., Aldana, G., & Gonzalez, T. (2022). villager: A framework for designing and executing agent-based models in R. *Journal of Open Source Software*, 7(79), 4562. https://doi.org/10.21105/joss.04562
+
+```bibtex
+@article{thelen2022villager,
+  title   = {{villager}: A framework for designing and executing agent-based models in {R}},
+  author  = {Thelen, Thomas and Thomson, Marcus and Aldana, Gerardo and Gonzalez, Toni},
+  journal = {Journal of Open Source Software},
+  year    = {2022},
+  volume  = {7},
+  number  = {79},
+  pages   = {4562},
+  doi     = {10.21105/joss.04562}
+}
+```
+
 ## Contributing
 
 Code contributions are welcome as pull requests to the `develop` branch. Bugs, comments, and questions can be submitted as Github Issues.
