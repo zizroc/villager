@@ -38,11 +38,9 @@ jobs:
           covr::to_cobertura(cov)
         shell: Rscript {0}
 
-      - uses: codecov/codecov-action@v5
+      - uses: coverallsapp/github-action@v2
         with:
-          # Uploads from pull requests do not fail the job, because forks cannot read the CODECOV_TOKEN secret
-          fail_ci_if_error: ${{ github.event_name != 'pull_request' && true || false }}
-          files: ./cobertura.xml
-          plugins: noop
-          disable_search: true
-          token: ${{ secrets.CODECOV_TOKEN }}
+          file: cobertura.xml
+          format: cobertura
+          # An upload failure from the Coveralls service does not fail the job
+          fail-on-error: false
