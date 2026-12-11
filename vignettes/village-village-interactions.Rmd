@@ -2,7 +2,7 @@
 title: "village-village-interaction"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{extending-agents}
+  %\VignetteIndexEntry{village-village-interactions}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
