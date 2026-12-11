@@ -43,6 +43,8 @@ test_model <- function(current_state, previous_state, model_data, agent_mgr, res
 }
 ```
 
+`previous_state` is the village's state at the end of a simulation step. Its `agent_states` and `resource_states` data.frames have one row per agent or resource. Every model in a step receives the same `previous_state`, so models must treat it as read only. The agent and resource tables of `current_state` are empty while the models run. Use `agent_mgr` and `resource_mgr` to read and change the current values.
+
 ### Creating & Managing Agents
 
 Agents are created by instantiating the `agent` class. There are a number of agent properties that can be passed to the constructor.
@@ -90,6 +92,8 @@ test_model <- function(current_state, previous_state, model_data, agent_mgr, res
 ### State
 
 Objects of type `village`, `agent`, and `resource`have particular states at a particular time. As the simulation progresses, the state of these change based on model logic. At the end of each time step, the state of each object is saved, giving a complete record of the system's evolution. The essence of any agent based model is changing the state at each time step. villager provides a mechanism for defining the initial state and for changing the state throughout the simulation.
+
+Each time step runs in three passes over the villages. The current state of every village becomes its previous state. The models of every village run. The agents and resources of every village are recorded and written to disk. A model that reads another village's `previous_state` gets the end of the previous step for every village order.
 
 ### Managing the Initial State
 
