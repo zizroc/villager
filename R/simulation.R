@@ -9,7 +9,8 @@
 #' \describe{
 #'   \item{\code{run_model()}}{Runs the simulation}
 #'   }
-simulation <- R6::R6Class("simulation",
+simulation <- R6::R6Class(
+  "simulation",
   public = list(
     length = NA,
     village_mgr = NA,
@@ -21,9 +22,11 @@ simulation <- R6::R6Class("simulation",
     #' @param length The number of steps the simulation takes
     #' @param villages A list of villages that will be simulated
     #' @param writer The data writer to be used with the villages
-    initialize = function(length,
-                          villages,
-                          writer = villager::data_writer$new()) {
+    initialize = function(
+      length,
+      villages,
+      writer = villager::data_writer$new()
+    ) {
       self$village_mgr <- village_manager$new(villages)
       self$length <- length
       self$writer <- writer
@@ -31,18 +34,28 @@ simulation <- R6::R6Class("simulation",
 
     #' Runs the simulation
     #'
+    #' @details Four things happen in the sumualtion:
+    #' 1. Each village advances its internal state by compying the previous
+    #' 2. Each village executes its model
+    #' 3. Each model records its state
+    #' 4. Time advances and the simulation loops back to (1)
     #' @return None
     run_model = function() {
       for (village in self$village_mgr$get_villages()) {
         village$set_initial_state()
       }
-      # Loop over each village and run the user defined initial condition function. Index off of 1 because the
-      # initial condition is set at 0
+      # The initial condition is step 0, so the first propagated step is 1
       current_step <- 1
       while (current_step <= self$length) {
-        # Iterate the villages a single time step
-        for (village in self$village_mgr$get_villages()) {
-          village$propagate(current_step, self$village_mgr)
+        villages <- self$village_mgr$get_villages()
+        for (village in villages) {
+          village$advance_state(current_step)
+        }
+        for (village in villages) {
+          village$run_models(self$village_mgr)
+        }
+        for (village in villages) {
+          village$record_state()
           self$writer$write(village$current_state, village$name)
         }
         current_step <- current_step + 1

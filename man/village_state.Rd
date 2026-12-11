@@ -25,9 +25,9 @@ Creates a new State
 \describe{
 \item{\code{step}}{The time step that the state is relevant to}
 
-\item{\code{agent_states}}{A list of agent states}
+\item{\code{agent_states}}{A data.frame with one row per agent, per simulation steo}
 
-\item{\code{resource_states}}{A list of resource states}
+\item{\code{resource_states}}{A data.frame with one row per resource, per simulation step}
 }
 \if{html}{\out{</div>}}
 }
@@ -57,9 +57,9 @@ be called by subclasses during initialization.
 \describe{
 \item{\code{step}}{The time step that the state is relevant to}
 
-\item{\code{agent_states}}{A vector of tibbles representing the states of the agents}
+\item{\code{agent_states}}{A data.frame with one row per agent, per simulation step}
 
-\item{\code{resource_states}}{A vector of tibbles representing the states of the resources}
+\item{\code{resource_states}}{A data.frame with one row per resource, per simulation step}
 }
 \if{html}{\out{</div>}}
 }

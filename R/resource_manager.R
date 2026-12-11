@@ -23,8 +23,7 @@ resource_manager <- R6::R6Class(
     #' Creates a new , empty, resource manager for a village.
     #' @description Get a new instance of a resource_manager
     #' @param resource_class The class being used to describe the resources being managed
-    initialize = function(resource_class =
-                            villager::resource) {
+    initialize = function(resource_class = villager::resource) {
       self$resources <- vector()
       self$resource_class <-
         resource_class
@@ -54,8 +53,9 @@ resource_manager <- R6::R6Class(
     #' @param ... The resources to add
     #' @return None
     add_resource = function(...) {
-      for (new_resource in list(...))
-      self$resources <- append(self$resources, new_resource)
+      for (new_resource in list(...)) {
+        self$resources <- append(self$resources, new_resource)
+      }
     },
 
     #' Removes a resource from the manager
@@ -91,11 +91,14 @@ resource_manager <- R6::R6Class(
       resource_fields <-
         names(self$resource_class$public_fields)
       state_table <-
-        data.frame(matrix(nrow = resource_count, ncol = length(resource_fields)))
+        data.frame(matrix(
+          nrow = resource_count,
+          ncol = length(resource_fields)
+        ))
+      colnames(state_table) <- resource_fields
       if (resource_count > 0) {
-        colnames(state_table) <- resource_fields
         for (i in 1:resource_count) {
-          state_table[i,] <-  self$resources[[i]]$as_table()
+          state_table[i, ] <- self$resources[[i]]$as_table()
         }
       }
       return(state_table)
@@ -108,8 +111,11 @@ resource_manager <- R6::R6Class(
     load = function(file_name) {
       resources <- read.csv(file_name)
       for (i in seq_len(nrow(resources))) {
-        resource_row <- resources[i,]
-        self$add_resource(resource$new(name = resource_row$name, quantity = resource_row$quantity))
+        resource_row <- resources[i, ]
+        self$add_resource(resource$new(
+          name = resource_row$name,
+          quantity = resource_row$quantity
+        ))
       }
     }
   )
