@@ -15,7 +15,6 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup}
-library(plotly)
 library(villager)
 ```
 
@@ -144,9 +143,9 @@ for (i in 1:nrow(reordered_time_series)){
 }
 
 # Plot graph
-plotly::plot_ly(reordered_time_series, x = ~step) %>% 
-  plotly::add_trace(y = ~Corn, name = 'Corn', type = 'scatter', mode = 'lines') %>% 
-  plotly::add_trace(y = ~Rice, name = 'Rice', type = 'scatter', mode = 'lines') %>%
-  plotly::layout(title = 'Resource Counts', xaxis = list(title = 'Time Step'),
-       yaxis = list(title = 'Quantity'), legend = list(title=list(text='Crop Type')))
+matplot(reordered_time_series$step, reordered_time_series[, c("Corn", "Rice")],
+        type = "l", lty = 1, lwd = 2, col = c("#e09f3e", "#2266b8"),
+        main = "Resource Counts", xlab = "Time Step", ylab = "Quantity")
+legend("right", legend = c("Corn", "Rice"), title = "Crop Type",
+       col = c("#e09f3e", "#2266b8"), lty = 1, lwd = 2, bty = "n")
 ```
