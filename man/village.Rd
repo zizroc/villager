@@ -24,197 +24,203 @@ different village variables. This class can be subclassed to include more variab
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{name}}{Unique identifier for the village}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{identifier}}{Unique identifier for the village}
 
-\item{\code{name}}{An optional name for the village}
+    \item{\code{name}}{An optional name for the village}
 
-\item{\code{initial_condition}}{A function that sets the initial state of the village}
+    \item{\code{initial_condition}}{A function that sets the initial state of the village}
 
-\item{\code{current_state}}{The village's state at the current step. Its agent and resource tables are empty while the
+    \item{\code{current_state}}{The village's state at the current step. Its agent and resource tables are empty while the
 models run and are filled after every village's models have run.}
 
-\item{\code{previous_state}}{The village's state at the end of the previous step, or the initial state at step 1. Every
+    \item{\code{previous_state}}{The village's state at the end of the previous step, or the initial state at step 1. Every
 model in a step receives the same object, so models must treat it as read only.}
 
-\item{\code{models}}{A list of functions or a single function that should be run at each timestep}
+    \item{\code{models}}{A list of functions or a single function that should be run at each timestep}
 
-\item{\code{model_data}}{Optional data that models may need}
+    \item{\code{model_data}}{Optional data that models may need}
 
-\item{\code{agent_mgr}}{The manager that handles all of the agents}
+    \item{\code{agent_mgr}}{The manager that handles all of the agents}
 
-\item{\code{resource_mgr}}{The manager that handles all of the resources
+    \item{\code{resource_mgr}}{The manager that handles all of the resources
 Initializes a village}
-}
-\if{html}{\out{</div>}}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-village-new}{\code{village$new()}}
-\item \href{#method-village-propagate}{\code{village$propagate()}}
-\item \href{#method-village-advance_state}{\code{village$advance_state()}}
-\item \href{#method-village-run_models}{\code{village$run_models()}}
-\item \href{#method-village-record_state}{\code{village$record_state()}}
-\item \href{#method-village-set_initial_state}{\code{village$set_initial_state()}}
-\item \href{#method-village-clone}{\code{village$clone()}}
-}
+  \itemize{
+    \item \href{#method-village-initialize}{\code{village$new()}}
+    \item \href{#method-village-propagate}{\code{village$propagate()}}
+    \item \href{#method-village-advance_state}{\code{village$advance_state()}}
+    \item \href{#method-village-run_models}{\code{village$run_models()}}
+    \item \href{#method-village-record_state}{\code{village$record_state()}}
+    \item \href{#method-village-set_initial_state}{\code{village$set_initial_state()}}
+    \item \href{#method-village-clone}{\code{village$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-village-new"></a>}}
-\if{latex}{\out{\hypertarget{method-village-new}{}}}
-\subsection{Method \code{new()}}{
-This method is meant to set the variables that are needed for a village to propagate through
+\if{html}{\out{<a id="method-village-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-village-initialize}{}}}
+\subsection{\code{village$new()}}{
+  This method is meant to set the variables that are needed for a village to propagate through
 time.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$new(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$new(
   name,
   initial_condition,
   models = list(),
   agent_class = villager::agent,
   resource_class = villager::resource
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{name}}{An optional name for the village}
-
-\item{\code{initial_condition}}{A function that gets called on the first time step}
-
-\item{\code{models}}{A list of functions or a single function that should be run at each time step}
-
-\item{\code{agent_class}}{The class that's being used to represent agents}
-
-\item{\code{resource_class}}{The class being used to describe the resources
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{name}}{An optional name for the village}
+      \item{\code{initial_condition}}{A function that gets called on the first time step}
+      \item{\code{models}}{A list of functions or a single function that should be run at each time step}
+      \item{\code{agent_class}}{The class that's being used to represent agents}
+      \item{\code{resource_class}}{The class being used to describe the resources
 Propagates the village a single time step}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village-propagate"></a>}}
 \if{latex}{\out{\hypertarget{method-village-propagate}{}}}
-\subsection{Method \code{propagate()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$propagate(current_step, village_mgr = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{current_step}}{The current time step}
-
-\item{\code{village_mgr}}{The village manager that is passed to the models}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Details}{
-Runs advance_state, run_models and record_state in order. It should NOT be used to set initial
+\subsection{\code{village$propagate()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$propagate(current_step, village_mgr = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{current_step}}{The current time step}
+      \item{\code{village_mgr}}{The village manager that is passed to the models}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    Runs advance_state, run_models and record_state in order. It should NOT be used to set initial
 conditions.
+  }
+  \subsection{Returns}{
+    None
+Starts a new time step by updating the states
+  }
 }
 
-\subsection{Returns}{
-None
-Starts a new time step by updating the states
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village-advance_state"></a>}}
 \if{latex}{\out{\hypertarget{method-village-advance_state}{}}}
-\subsection{Method \code{advance_state()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$advance_state(current_step)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{current_step}}{The time step that is starting}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Details}{
-The completed current state becomes the previous state, and an empty state is created for the new
+\subsection{\code{village$advance_state()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$advance_state(current_step)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{current_step}}{The time step that is starting}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The completed current state becomes the previous state, and an empty state is created for the new
 step.
+  }
+  \subsection{Returns}{
+    None
+Runs each of the village's models once
+  }
 }
 
-\subsection{Returns}{
-None
-Runs each of the village's models once
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village-run_models"></a>}}
 \if{latex}{\out{\hypertarget{method-village-run_models}{}}}
-\subsection{Method \code{run_models()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$run_models(village_mgr = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{village_mgr}}{The village manager that is passed to the models}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Details}{
-Every model receives the same previous state.
-}
-
-\subsection{Returns}{
-None
+\subsection{\code{village$run_models()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$run_models(village_mgr = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{village_mgr}}{The village manager that is passed to the models}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    Every model receives the same previous state.
+  }
+  \subsection{Returns}{
+    None
 Fills the current state's agent and resource tables from the managers
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village-record_state"></a>}}
 \if{latex}{\out{\hypertarget{method-village-record_state}{}}}
-\subsection{Method \code{record_state()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$record_state()}\if{html}{\out{</div>}}
-}
-
-\subsection{Details}{
-A step column with the current step is added to both tables.
-}
-
-\subsection{Returns}{
-None
+\subsection{\code{village$record_state()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$record_state()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    A step column with the current step is added to both tables.
+  }
+  \subsection{Returns}{
+    None
 Runs the user defined function that sets the initial state of the village
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village-set_initial_state"></a>}}
 \if{latex}{\out{\hypertarget{method-village-set_initial_state}{}}}
-\subsection{Method \code{set_initial_state()}}{
-Runs the initial condition model and records the resulting agents and resources as the state at step 0.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$set_initial_state()}\if{html}{\out{</div>}}
+\subsection{\code{village$set_initial_state()}}{
+  Runs the initial condition model and records the resulting agents and resources as the state at
+step 0.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$set_initial_state()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    None
+  }
 }
 
-\subsection{Returns}{
-None
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-village-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{village$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

@@ -17,7 +17,7 @@
 village <- R6::R6Class(
   "village",
   public = list(
-    #' @field name Unique identifier for the village
+    #' @field identifier Unique identifier for the village
     identifier = NA,
     #' @field name An optional name for the village
     name = NA,

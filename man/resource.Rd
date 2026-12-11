@@ -17,69 +17,74 @@ Creates a new resource.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{name}}{The name of the resource}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{name}}{The name of the resource}
 
-\item{\code{quantity}}{The quantity of the resource that exists}
-}
-\if{html}{\out{</div>}}
+    \item{\code{quantity}}{The quantity of the resource that exists}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-resource-new}{\code{resource$new()}}
-\item \href{#method-resource-as_table}{\code{resource$as_table()}}
-\item \href{#method-resource-clone}{\code{resource$clone()}}
-}
+  \itemize{
+    \item \href{#method-resource-initialize}{\code{resource$new()}}
+    \item \href{#method-resource-as_table}{\code{resource$as_table()}}
+    \item \href{#method-resource-clone}{\code{resource$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-resource-new"></a>}}
-\if{latex}{\out{\hypertarget{method-resource-new}{}}}
-\subsection{Method \code{new()}}{
-Creates a new resource object
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{resource$new(name = NA, quantity = 0)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{name}}{The name of the resource}
-
-\item{\code{quantity}}{The quantity present
+\if{html}{\out{<a id="method-resource-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-resource-initialize}{}}}
+\subsection{\code{resource$new()}}{
+  Creates a new resource object
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{resource$new(name = NA, quantity = 0)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{name}}{The name of the resource}
+      \item{\code{quantity}}{The quantity present
 Returns a data.frame representation of the resource}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-resource-as_table"></a>}}
 \if{latex}{\out{\hypertarget{method-resource-as_table}{}}}
-\subsection{Method \code{as_table()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{resource$as_table()}\if{html}{\out{</div>}}
+\subsection{\code{resource$as_table()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{resource$as_table()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A data.frame of resources
+  }
 }
 
-\subsection{Returns}{
-A data.frame of resources
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-resource-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-resource-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{resource$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{resource$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{resource$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

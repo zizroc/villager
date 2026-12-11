@@ -21,69 +21,70 @@ Creates a new State
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{step}}{The time step that the state is relevant to}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{step}}{The time step that the state is relevant to}
 
-\item{\code{agent_states}}{A data.frame with one row per agent, per simulation steo}
+    \item{\code{agent_states}}{A data.frame with one row per agent, per simulation steo}
 
-\item{\code{resource_states}}{A data.frame with one row per resource, per simulation step}
-}
-\if{html}{\out{</div>}}
+    \item{\code{resource_states}}{A data.frame with one row per resource, per simulation step}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-village_state-new}{\code{village_state$new()}}
-\item \href{#method-village_state-clone}{\code{village_state$clone()}}
-}
+  \itemize{
+    \item \href{#method-village_state-initialize}{\code{village_state$new()}}
+    \item \href{#method-village_state-clone}{\code{village_state$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-village_state-new"></a>}}
-\if{latex}{\out{\hypertarget{method-village_state-new}{}}}
-\subsection{Method \code{new()}}{
-Initializes all of the properties in the state to the ones passed in. This should
+\if{html}{\out{<a id="method-village_state-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-village_state-initialize}{}}}
+\subsection{\code{village_state$new()}}{
+  Initializes all of the properties in the state to the ones passed in. This should
 be called by subclasses during initialization.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village_state$new(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village_state$new(
   step = 0,
   agent_states = vector(),
   resource_states = vector()
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{step}}{The time step that the state is relevant to}
-
-\item{\code{agent_states}}{A data.frame with one row per agent, per simulation step}
-
-\item{\code{resource_states}}{A data.frame with one row per resource, per simulation step}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Details}{
-When adding a new property, make sure to add it to the tibble
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{step}}{The time step that the state is relevant to}
+      \item{\code{agent_states}}{A data.frame with one row per agent, per simulation step}
+      \item{\code{resource_states}}{A data.frame with one row per resource, per simulation step}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    When adding a new property, make sure to add it to the tibble
 representation.
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-village_state-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-village_state-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{village_state$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{village_state$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village_state$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }
