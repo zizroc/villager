@@ -20,90 +20,93 @@ Create a new data writer.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{results_directory}}{The folder where the simulation results are written to}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{results_directory}}{The folder where the simulation results are written to}
 
-\item{\code{agent_filename}}{The location where the agents are written to}
+    \item{\code{agent_filename}}{The location where the agents are written to}
 
-\item{\code{resource_filename}}{The location where the resources are written to}
-}
-\if{html}{\out{</div>}}
+    \item{\code{resource_filename}}{The location where the resources are written to}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-data_writer-new}{\code{data_writer$new()}}
-\item \href{#method-data_writer-write}{\code{data_writer$write()}}
-\item \href{#method-data_writer-clone}{\code{data_writer$clone()}}
-}
+  \itemize{
+    \item \href{#method-data_writer-initialize}{\code{data_writer$new()}}
+    \item \href{#method-data_writer-write}{\code{data_writer$write()}}
+    \item \href{#method-data_writer-clone}{\code{data_writer$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-data_writer-new"></a>}}
-\if{latex}{\out{\hypertarget{method-data_writer-new}{}}}
-\subsection{Method \code{new()}}{
-Creates a new data writer object that has optional paths for data files.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{data_writer$new(
+\if{html}{\out{<a id="method-data_writer-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-data_writer-initialize}{}}}
+\subsection{\code{data_writer$new()}}{
+  Creates a new data writer object that has optional paths for data files.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{data_writer$new(
   results_directory = "results",
   agent_filename = "agents.csv",
   resource_filename = "resources.csv"
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{results_directory}}{The directory where the results file is written to}
-
-\item{\code{agent_filename}}{The name of the file for the agent data}
-
-\item{\code{resource_filename}}{The name of the file for the resource data}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-A new agent object
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{results_directory}}{The directory where the results file is written to}
+      \item{\code{agent_filename}}{The name of the file for the agent data}
+      \item{\code{resource_filename}}{The name of the file for the resource data}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A new agent object
 Writes a village's state to disk.
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-data_writer-write"></a>}}
 \if{latex}{\out{\hypertarget{method-data_writer-write}{}}}
-\subsection{Method \code{write()}}{
-Takes a state an the name of a village and writes the agents and resources to disk
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{data_writer$write(state, village_name)}\if{html}{\out{</div>}}
+\subsection{\code{data_writer$write()}}{
+  Takes a state an the name of a village and writes the agents and resources to disk
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{data_writer$write(state, village_name)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{state}}{The village's village_state that's being written}
+      \item{\code{village_name}}{The name of the village. This is used to create the data directory}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    None
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{state}}{The village's village_state that's being written}
-
-\item{\code{village_name}}{The name of the village. This is used to create the data directory}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-None
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-data_writer-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-data_writer-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{data_writer$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{data_writer$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{data_writer$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }
