@@ -32,56 +32,41 @@ data_writer <- R6::R6Class(
       self$results_directory <- results_directory
       self$agent_filename <- agent_filename
       self$resource_filename <- resource_filename
-
-      # Check that the directory exists, delete it if it does
-      res_folder <- file.path(self$results_directory)
-      if (file.exists(res_folder)) {
-        unlink(res_folder, recursive = TRUE)
-      }
-      dir.create(res_folder, recursive = TRUE)
     },
 
     #' Writes a village's state to disk.
     #'
-    #' @description Takes a state an the name of a village and writes the agents and resources to disk
+    #' @description Takes a state and the name of a village and writes the agents and resources to disk.
+    #' @details The writer's first write to a file replaces the file. Later writes append to it. Other files in the
+    #' results directory are not changed.
     #' @param state The village's village_state that's being written
     #' @param village_name The name of the village. This is used to create the data directory
     #' @return None
     write = function(state, village_name) {
-      # Check that the village_name folder where the csv files are written to exists; create it if it doesn't
       res_folder <- file.path(self$results_directory, village_name)
-      if (!file.exists(res_folder)) {
+      if (!dir.exists(res_folder)) {
         dir.create(res_folder, recursive = TRUE)
       }
-      # Write the agents to disk
-      agent_path <- file.path(res_folder, self$agent_filename)
-      append <- TRUE
-      col_names <- FALSE
-      if (!file.exists(agent_path)) {
-        file.create(agent_path, recursive = TRUE)
-        append <- FALSE
-        col_names <- TRUE
-      }
-      readr::write_csv(state$agent_states,
-                       file = agent_path,
-                       na = "NA",
-                       append = append,
-                       col_names = col_names)
+      private$write_table(state$agent_states, file.path(res_folder, self$agent_filename))
+      private$write_table(state$resource_states, file.path(res_folder, self$resource_filename))
+    }
+  ),
 
-      # Write the resources
-      append <- TRUE
-      col_names <- FALSE
-      resources_path <- file.path(res_folder, self$resource_filename)
-      if (!file.exists(resources_path)) {
-        file.create(resources_path, recursive = TRUE)
-        append <- FALSE
-        col_names <- TRUE
-      }
-      readr::write_csv(state$resource_states,
-                       file = resources_path,
+  private = list(
+    # The paths of the files that the writer has written
+    written = character(),
+
+    # Writes a table to a csv file. The file is replaced on the writer's first write to it and appended to afterwards.
+    write_table = function(table, path) {
+      first_write <- !path %in% private$written
+      readr::write_csv(table,
+                       file = path,
                        na = "NA",
-                       append = append,
-                       col_names = col_names)
+                       append = !first_write,
+                       col_names = first_write)
+      if (first_write) {
+        private$written <- c(private$written, path)
+      }
     }
   )
 )

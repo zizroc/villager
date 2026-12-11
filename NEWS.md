@@ -3,6 +3,7 @@
 ## Bug fixes
 
 * `previous_state` now has the initial state as its first element, during t=1. Fixes GH-103.
+* `data_writer$new()` no longer deletes the results directory. A new data writer replaces the CSV files it writes and leaves other files in the directory unchanged. Fixes GH-102.
 
 ## Behaviour changes
 

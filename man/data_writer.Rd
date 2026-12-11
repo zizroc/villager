@@ -71,7 +71,7 @@ Writes a village's state to disk.
 \if{html}{\out{<a id="method-data_writer-write"></a>}}
 \if{latex}{\out{\hypertarget{method-data_writer-write}{}}}
 \subsection{\code{data_writer$write()}}{
-  Takes a state an the name of a village and writes the agents and resources to disk
+  Takes a state and the name of a village and writes the agents and resources to disk.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{data_writer$write(state, village_name)}
@@ -84,6 +84,10 @@ Writes a village's state to disk.
       \item{\code{village_name}}{The name of the village. This is used to create the data directory}
     }
     \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    The writer's first write to a file replaces the file. Later writes append to it. Other files in the
+results directory are not changed.
   }
   \subsection{Returns}{
     None
