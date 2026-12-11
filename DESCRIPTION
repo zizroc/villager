@@ -41,7 +41,6 @@ Suggests:
     dplyr,
     knitr,
     leaflet,
-    plotly,
     remotes,
     rmarkdown,
     testthat,
