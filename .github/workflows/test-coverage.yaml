@@ -1,12 +1,14 @@
-# Workflow derived from https://github.com/r-lib/actions/tree/master/examples
+# Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, develop]
   pull_request:
-    branches: [main, master]
+    branches: [main, master, develop]
 
 name: test-coverage
+
+permissions: read-all
 
 jobs:
   test-coverage:
@@ -15,16 +17,32 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@v1
+      - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: covr
+          extra-packages: any::covr
+          needs: coverage
 
+      # Writes the total coverage and the coverage of each file to the run's summary page
       - name: Test coverage
-        run: covr::codecov()
+        run: |
+          cov <- covr::package_coverage(
+            quiet = FALSE,
+            clean = FALSE,
+            install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")
+          )
+          coverage <- covr::coverage_to_list(cov)
+          summary <- c(
+            sprintf("## Test coverage: %.1f%%", coverage$totalcoverage),
+            "",
+            "| File | Coverage |",
+            "| --- | ---: |",
+            sprintf("| %s | %.1f%% |", names(coverage$filecoverage), coverage$filecoverage)
+          )
+          cat(summary, file = Sys.getenv("GITHUB_STEP_SUMMARY"), sep = "\n", append = TRUE)
         shell: Rscript {0}

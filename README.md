@@ -3,7 +3,6 @@
 [![](https://www.r-pkg.org/badges/version/villager?color=green)](https://cran.r-project.org/package=villager)
 [![DOI](https://joss.theoj.org/papers/10.21105/joss.04562/status.svg)](https://doi.org/10.21105/joss.04562)
 [![R build status](https://github.com/zizroc/villager/workflows/R-CMD-check/badge.svg)](https://github.com/zizroc/villager/actions)
-[![Codecov test coverage](https://codecov.io/gh/zizroc/villager/branch/main/graph/badge.svg)](https://app.codecov.io/gh/zizroc/villager?branch=main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 villager is a framework for creating and running agent based models in R. Its purpose is to provide an extensible framework where modeling can be done in native R.
@@ -12,6 +11,8 @@ villager is a framework for creating and running agent based models in R. Its pu
 - Extensible data output system (csv, excel sheets, sqlite)
 - Built in support for agents and resources
 - Easy to use time management
+- Aggregations of agents in the form of "villages"
+- village-village communication (aggregations of agents can move agents and resources between)
 
 ## Installing
 _villager_ can be installed from CRAN by running the following,
@@ -32,14 +33,16 @@ When reading though the Readme and vignettes, it's important to take note of a f
 
 `villager` is about modeling populations with (optional) associated resources. It supports a community level aggregation of agents, referred to as _villages_ or an individual _village_. Agents, which are referred to as gender-neutral _agents_, are members of community level aggregations. 
 
-villager compliant models _must_ conform to the function template below. The `agent_mgr` and `resource_mgr` are responsible for interacting with the individual agents and resources. 
+villager compliant models _must_ conform to the function template below. The `agent_mgr` and `resource_mgr` are responsible for interacting with the individual agents and resources. The `village_mgr` is used to read or change other villages. 
 
 ```{r}
-test_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr) {
+test_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
   ...
   ...
 }
 ```
+
+`previous_state` is the village's state at the end of a simulation step. Its `agent_states` and `resource_states` data.frames have one row per agent or resource. Every model in a step receives the same `previous_state`, so models must treat it as read only. The agent and resource tables of `current_state` are empty while the models run. Use `agent_mgr` and `resource_mgr` to read and change the current values.
 
 ### Creating & Managing Agents
 
@@ -89,6 +92,8 @@ test_model <- function(current_state, previous_state, model_data, agent_mgr, res
 
 Objects of type `village`, `agent`, and `resource`have particular states at a particular time. As the simulation progresses, the state of these change based on model logic. At the end of each time step, the state of each object is saved, giving a complete record of the system's evolution. The essence of any agent based model is changing the state at each time step. villager provides a mechanism for defining the initial state and for changing the state throughout the simulation.
 
+Each time step runs in three passes over the villages. The current state of every village becomes its previous state. The models of every village run. The agents and resources of every village are recorded and written to disk. A model that reads another village's `previous_state` gets the end of the previous step for every village order.
+
 ### Managing the Initial State
 
 Creating the initial state is done by creating a function that resembles model functions from above. The manager classes are used to populate the village with an initial population of agents and resources.
@@ -115,7 +120,7 @@ initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr
 }
 ```
 
-## Creating Villages and Running Models
+### Creating Villages and Running Models
 
 Models are tied to particular village instances. This binding is done when villages are created, shown below. Models can have names and must always be paired with an initial condition function and a model function.
 
@@ -130,7 +135,7 @@ simulator <- simulation$new(100, list(small_village))
 simulator$run_model()
 ```
 
-### Example: A small village with a single family
+#### Example: A small village with a single family
 
 We can combine the examples above into a full simulation that...
 
@@ -176,7 +181,7 @@ simulator <- simulation$new(4745, list(small_village))
 simulator$run_model()
 ```
 
-### Example: Creating new villagers
+#### Example: Creating new villagers
 
 To demonstrate programatically creating villagers, consider the model below that has the following logic.
 
@@ -215,9 +220,32 @@ To demonstrate programatically creating villagers, consider the model below that
   simulator$run_model()
 ```
 
-## Advanced Usage
+### Advanced Usage
 
-In the examples above, the default properties of agents and resources were used. It's possible that these won't cover all the needs for more diverse models. There are vignettes on extending the agent and resource classes to handle these situations.
+In the examples above, the default properties of agents and resources were used. It's possible that these won't cover all the needs for more diverse models. There are vignettes on extending the agent and resource classes to handle these situations. Vignette examples include
+
+- Agents with geographic bindings (lat/long coordinates): Example how to bind agents to spatial locations and model interactions between them
+- Multi-village simulation: Example on how to move agents and resources between villages
+- Extended resources: Extending resources to cover more complex cases
+
+## Citing villager
+
+If you use villager in your research, please cite the paper published in the Journal of Open Source Software. Running `citation("villager")` in R prints the same reference.
+
+> Thelen, T., Thomson, M., Aldana, G., & Gonzalez, T. (2022). villager: A framework for designing and executing agent-based models in R. *Journal of Open Source Software*, 7(79), 4562. https://doi.org/10.21105/joss.04562
+
+```bibtex
+@article{thelen2022villager,
+  title   = {{villager}: A framework for designing and executing agent-based models in {R}},
+  author  = {Thelen, Thomas and Thomson, Marcus and Aldana, Gerardo and Gonzalez, Toni},
+  journal = {Journal of Open Source Software},
+  year    = {2022},
+  volume  = {7},
+  number  = {79},
+  pages   = {4562},
+  doi     = {10.21105/joss.04562}
+}
+```
 
 ## Contributing
 

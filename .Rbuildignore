@@ -1,6 +1,8 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
-^codecov\.yml$
 .travis.yml
 ^\.github$
+^CITATION\.cff$
+^\.lintr$
+^cran-comments\.md$

@@ -16,6 +16,7 @@ village_manager <- R6::R6Class(
     villages = NULL,
     #' Creates a new, village manager
     #' @description Get a new instance of a village_manager
+    #' @param villages A list of village objects
     initialize = function(villages) {
       self$villages <- villages
     },

@@ -5,12 +5,13 @@
 #'  can be subclassed to include more variables that aren't present.
 #' @section Methods:
 #' @field step The time step that the state is relevant to
-#' @field agent_states A list of agent states
-#' @field resource_states A list of resource states
+#' @field agent_states A data.frame with one row per agent, per simulation steo
+#' @field resource_states A data.frame with one row per resource, per simulation step
 #' @section Methods:
 #' \describe{
 #'   }
-village_state <- R6::R6Class("village_state",
+village_state <- R6::R6Class(
+  "village_state",
   cloneable = TRUE,
   public = list(
     step = NA,
@@ -25,11 +26,13 @@ village_state <- R6::R6Class("village_state",
     #' representation.
     #' @export
     #' @param step The time step that the state is relevant to
-    #' @param agent_states A vector of tibbles representing the states of the agents
-    #' @param resource_states A vector of tibbles representing the states of the resources
-    initialize = function(step = 0,
-                          agent_states = vector(),
-                          resource_states = vector()) {
+    #' @param agent_states A data.frame with one row per agent, per simulation step
+    #' @param resource_states A data.frame with one row per resource, per simulation step
+    initialize = function(
+      step = 0,
+      agent_states = vector(),
+      resource_states = vector()
+    ) {
       self$step <- step
       self$agent_states <- agent_states
       self$resource_states <- resource_states

@@ -98,14 +98,10 @@ agent_manager <- R6::R6Class(
         agent_fields[!agent_fields %in% c("children")]
       state_table <-
         data.frame(matrix(nrow = agent_count, ncol = length(column_names)))
-
+      colnames(state_table) <- column_names
       if (agent_count > 0) {
-        # Since we know that a agent exists and we need to match the columns here with the
-        # column names in agent::as_table, get the first agent and use its column names
-        colnames(state_table) <-
-          column_names
         for (i in 1:agent_count) {
-          state_table[i,] <-  self$agents[[i]]$as_table()
+          state_table[i, ] <- self$agents[[i]]$as_table()
         }
       }
       return(state_table)
@@ -138,10 +134,11 @@ agent_manager <- R6::R6Class(
     #' @return The number of living agents
     get_living_population = function() {
       total_living_population <- 0
-      for (agent in self$agents)
+      for (agent in self$agents) {
         if (agent$alive == TRUE) {
           total_living_population <- total_living_population + 1
         }
+      }
       return(total_living_population)
     },
 
@@ -154,9 +151,10 @@ agent_manager <- R6::R6Class(
     #' @return The average age in years
     get_average_age = function() {
       total_age <- 0
-      for (agent in self$agents)
+      for (agent in self$agents) {
         total_age <-
           total_age + agent$age
+      }
       average_age_days <-
         total_age / length(self$agents)
       return(average_age_days / 364)
@@ -193,7 +191,7 @@ agent_manager <- R6::R6Class(
     load = function(file_name) {
       agents <- read.csv(file_name, row.names = NULL)
       for (i in seq_len(nrow(agents))) {
-        agents_row <- agents[i,]
+        agents_row <- agents[i, ]
         new_agent <- agent$new(
           identifier = agents_row$identifier,
           first_name = agents_row$first_name,

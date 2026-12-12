@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use villager in your research, please cite the JOSS paper below."
+title: "villager"
+abstract: "An extensible framework for designing and running agent-based models in R."
+type: software
+license: MIT
+version: 2.1.0
+repository-code: "https://github.com/zizroc/villager"
+url: "https://villager.run"
+authors:
+  - family-names: Thelen
+    given-names: Thomas
+    orcid: "https://orcid.org/0000-0002-1756-2128"
+  - family-names: Thomson
+    given-names: Marcus
+    orcid: "https://orcid.org/0000-0002-5693-0245"
+  - family-names: Aldana
+    given-names: Gerardo
+  - family-names: Gonzalez
+    given-names: Toni
+preferred-citation:
+  type: article
+  title: "villager: A framework for designing and executing agent-based models in R"
+  authors:
+    - family-names: Thelen
+      given-names: Thomas
+      orcid: "https://orcid.org/0000-0002-1756-2128"
+    - family-names: Thomson
+      given-names: Marcus
+      orcid: "https://orcid.org/0000-0002-5693-0245"
+    - family-names: Aldana
+      given-names: Gerardo
+    - family-names: Gonzalez
+      given-names: Toni
+  journal: "Journal of Open Source Software"
+  year: 2022
+  month: 11
+  volume: 7
+  issue: 79
+  start: 4562
+  doi: "10.21105/joss.04562"
+  url: "https://doi.org/10.21105/joss.04562"
