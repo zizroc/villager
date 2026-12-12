@@ -1,3 +1,9 @@
+# villager (development version)
+
+## Deprecations
+
+* `village_manager$add_resource()` is renamed to `add_village()`. `add_resource()` still works and gives a deprecation warning. Fixes GH-120.
+
 # villager 2.1.0
 
 ## Breaking changes
