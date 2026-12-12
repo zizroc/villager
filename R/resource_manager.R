@@ -33,7 +33,7 @@ resource_manager <- R6::R6Class(
     #'
     #' @return A list of resources
     get_resources = function() {
-      return(self$resources)
+      self$resources
     },
 
     #' Gets a resource given a resource name
@@ -74,12 +74,12 @@ resource_manager <- R6::R6Class(
     #' @param name The name of the resource being located
     #' @return The index in the list, or NA when no resource has the name
     get_resource_index = function(name) {
-      for (i in seq_len(length(self$resources))) {
+      for (i in seq_along(self$resources)) {
         if (self$resources[[i]]$name == name) {
           return(i)
         }
       }
-      return(NA)
+      NA
     },
 
     #' Returns a data.frame where each row is a resource.
@@ -103,7 +103,7 @@ resource_manager <- R6::R6Class(
           state_table[i, ] <- self$resources[[i]]$as_table()
         }
       }
-      return(state_table)
+      state_table
     },
 
     #' Loads a csv file of resources into the manager

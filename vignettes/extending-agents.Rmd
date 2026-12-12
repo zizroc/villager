@@ -15,7 +15,6 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup}
-
 library(villager)
 library(leaflet)
 ```
@@ -55,7 +54,6 @@ gps_agent <- R6::R6Class("agent",
     profession = NULL,
     latitude = NULL,
     longitude = NULL,
-
     initialize = function(identifier = NA,
                           first_name = NA,
                           last_name = NA,
@@ -70,22 +68,23 @@ gps_agent <- R6::R6Class("agent",
                           health = 100,
                           latitude = 0,
                           longitude = 0) {
-    super$initialize(identifier,
-                     first_name,
-                     last_name,
-                     age,
-                     mother_id,
-                     father_id,
-                     partner,
-                     children,
-                     gender,
-                     profession,
-                     alive,
-                     health)
+      super$initialize(
+        identifier,
+        first_name,
+        last_name,
+        age,
+        mother_id,
+        father_id,
+        partner,
+        children,
+        gender,
+        profession,
+        alive,
+        health
+      )
       self$latitude <- latitude
       self$longitude <- longitude
     },
-
     as_table = function() {
       agent_table <- data.frame(
         age = self$age,
@@ -102,11 +101,10 @@ gps_agent <- R6::R6Class("agent",
         latitude = self$latitude,
         longitude = self$longitude
       )
-      return(agent_table)
+      agent_table
     }
   )
 )
-
 ```
 
 ### Initial Condition
@@ -116,7 +114,9 @@ We'll create the initial population of one Agent in the `initial_condition` func
 ```{r}
 initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {
   # Create the initial villagers
-  test_agent <- gps_agent$new(first_name="Lewis", last_name="Taylor", age=9125, latitude=33.8785486, longitude=-118.0434921)
+  test_agent <- gps_agent$new(
+    first_name = "Lewis", last_name = "Taylor", age = 9125, latitude = 33.8785486, longitude = -118.0434921
+  )
   agent_mgr$add_agent(test_agent)
 }
 ```
@@ -155,8 +155,8 @@ agent_data <- readr::read_csv("results/Test_Village/agents.csv")
 # Grab just the location data
 agent_location <- data.frame(latitude = agent_data$latitude, longitude = agent_data$longitude)
 
-# create a map 
-leaflet::leaflet() %>% 
-  leaflet::addTiles() %>%  # Add default OpenStreetMap map tiles
-  leaflet::addMarkers (data = agent_location) # Add agent locations
+# create a map
+leaflet::leaflet() %>%
+  leaflet::addTiles() %>% # Add default OpenStreetMap map tiles
+  leaflet::addMarkers(data = agent_location) # Add agent locations
 ```

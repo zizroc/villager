@@ -30,7 +30,7 @@ resource <- R6::R6Class("resource",
     #' @return A data.frame of resources
 
     as_table = function() {
-      return(data.frame(name = self$name, quantity = self$quantity))
+      data.frame(name = self$name, quantity = self$quantity)
     }
   )
 )

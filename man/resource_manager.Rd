@@ -97,7 +97,7 @@ Gets a resource given a resource name
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    A resource object
+    A resource object, or NULL when no resource has the name
 Adds a resource to the manager.
   }
 }
@@ -163,7 +163,7 @@ Returns the index of a resource in the internal resource list
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    The index in the list, or R's default return value
+    The index in the list, or NA when no resource has the name
 Returns a data.frame where each row is a resource.
   }
 }

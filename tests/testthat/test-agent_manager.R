@@ -81,7 +81,6 @@ test_that("get_living_agents only returns agents that are living", {
   living_agents <- agent_mgr$get_living_agents()
   testthat::expect_length(living_agents, 2)
   testthat::expect_length(agent_mgr$agents, 4)
-
 })
 
 test_that("get_states returns the appropriate agent states", {
@@ -173,17 +172,25 @@ test_that("the agent manager can properly add children to parents", {
 
 
   # Create two children for the first set of parents
-  child1 <- agent$new(identifier = "child1", alive = TRUE, mother_id = mother_1$identifier,
-                      father_id = father_1$identifier)
-  child2 <- agent$new(identifier = "child2", alive = TRUE, mother_id = mother_1$identifier,
-                      father_id = father_1$identifier)
+  child1 <- agent$new(
+    identifier = "child1", alive = TRUE, mother_id = mother_1$identifier,
+    father_id = father_1$identifier
+  )
+  child2 <- agent$new(
+    identifier = "child2", alive = TRUE, mother_id = mother_1$identifier,
+    father_id = father_1$identifier
+  )
   # Create another two for the other parents
-  child3 <- agent$new(identifier = "child3", alive = TRUE, mother_id = mother_2$identifier,
-                      father_id = father_2$identifier)
-  child4 <- agent$new(identifier = "child4", alive = TRUE, mother_id = mother_2$identifier,
-                      father_id = father_2$identifier)
+  child3 <- agent$new(
+    identifier = "child3", alive = TRUE, mother_id = mother_2$identifier,
+    father_id = father_2$identifier
+  )
+  child4 <- agent$new(
+    identifier = "child4", alive = TRUE, mother_id = mother_2$identifier,
+    father_id = father_2$identifier
+  )
 
-  agent_mgr$add_agent(child1,child2, child3, child4)
+  agent_mgr$add_agent(child1, child2, child3, child4)
 
   # Use the agent manager to add the children to the parents
   agent_mgr$add_children()
@@ -218,7 +225,8 @@ test_that("load creates agents of the manager's agent class", {
   )
   file_path <- tempfile(fileext = ".csv")
   write.csv(data.frame(identifier = "1", first_name = "Jimi", instrument = "guitar", step = 3), file_path,
-            row.names = FALSE)
+    row.names = FALSE
+  )
   agent_mgr <- agent_manager$new(musician)
 
   agent_mgr$load(file_path)

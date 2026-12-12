@@ -20,16 +20,9 @@ Creates a new Simulation instance
   \describe{
     \item{\code{length}}{The total number of time steps that the simulation runs for}
 
-    \item{\code{villages}}{A list of villages that the simulator will run}
+    \item{\code{village_mgr}}{The village_manager that contains the villages that the simulator runs}
 
     \item{\code{writer}}{An instance of a data_writer class for writing village data to disk}
-  }
-  \if{html}{\out{</div>}}
-}
-\section{Active bindings}{
-  \if{html}{\out{<div class="r6-active-bindings">}}
-  \describe{
-    \item{\code{villages}}{A list of villages that the simulator will run}
   }
   \if{html}{\out{</div>}}
 }
