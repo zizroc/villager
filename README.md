@@ -33,10 +33,10 @@ When reading though the Readme and vignettes, it's important to take note of a f
 
 `villager` is about modeling populations with (optional) associated resources. It supports a community level aggregation of agents, referred to as _villages_ or an individual _village_. Agents, which are referred to as gender-neutral _agents_, are members of community level aggregations. 
 
-villager compliant models _must_ conform to the function template below. The `agent_mgr` and `resource_mgr` are responsible for interacting with the individual agents and resources. 
+villager compliant models _must_ conform to the function template below. The `agent_mgr` and `resource_mgr` are responsible for interacting with the individual agents and resources. The `village_mgr` is used to read or change other villages. 
 
 ```{r}
-test_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr) {
+test_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
   ...
   ...
 }

@@ -1,4 +1,13 @@
-# villager (development version)
+# villager 2.1.0
+
+## Breaking changes
+
+* Models are called with a sixth argument, `village_mgr`. A model with five parameters from villager 2.0.0 fails with "unused argument (village_mgr)". Add `village_mgr` as the last parameter of each model.
+
+## New features
+
+* The `village_manager` class contains every village in a simulation. Models use the `village_mgr` argument to read or change other villages, for example to move agents between them. See the village-village-interactions vignette.
+* `citation("villager")` returns the citation for the JOSS paper.
 
 ## Bug fixes
 

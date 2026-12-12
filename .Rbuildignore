@@ -5,3 +5,4 @@
 ^\.github$
 ^CITATION\.cff$
 ^\.lintr$
+^cran-comments\.md$
