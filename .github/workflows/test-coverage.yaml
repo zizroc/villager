@@ -25,9 +25,10 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr, any::xml2
+          extra-packages: any::covr
           needs: coverage
 
+      # Writes the total coverage and the coverage of each file to the run's summary page
       - name: Test coverage
         run: |
           cov <- covr::package_coverage(
@@ -35,12 +36,13 @@ jobs:
             clean = FALSE,
             install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")
           )
-          covr::to_cobertura(cov)
+          coverage <- covr::coverage_to_list(cov)
+          summary <- c(
+            sprintf("## Test coverage: %.1f%%", coverage$totalcoverage),
+            "",
+            "| File | Coverage |",
+            "| --- | ---: |",
+            sprintf("| %s | %.1f%% |", names(coverage$filecoverage), coverage$filecoverage)
+          )
+          cat(summary, file = Sys.getenv("GITHUB_STEP_SUMMARY"), sep = "\n", append = TRUE)
         shell: Rscript {0}
-
-      - uses: coverallsapp/github-action@v2
-        with:
-          file: cobertura.xml
-          format: cobertura
-          # An upload failure from the Coveralls service does not fail the job
-          fail-on-error: false

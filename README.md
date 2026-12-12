@@ -3,7 +3,6 @@
 [![](https://www.r-pkg.org/badges/version/villager?color=green)](https://cran.r-project.org/package=villager)
 [![DOI](https://joss.theoj.org/papers/10.21105/joss.04562/status.svg)](https://doi.org/10.21105/joss.04562)
 [![R build status](https://github.com/zizroc/villager/workflows/R-CMD-check/badge.svg)](https://github.com/zizroc/villager/actions)
-[![Coverage status](https://coveralls.io/repos/github/zizroc/villager/badge.svg?branch=main)](https://coveralls.io/github/zizroc/villager?branch=main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 villager is a framework for creating and running agent based models in R. Its purpose is to provide an extensible framework where modeling can be done in native R.
