@@ -236,3 +236,28 @@ test_that("load creates agents of the manager's agent class", {
   testthat::expect_equal(jimi_hendrix$first_name, "Jimi")
   testthat::expect_equal(jimi_hendrix$instrument, "guitar")
 })
+
+test_that("get_states includes the inherited and added columns of a subclass", {
+  dated_agent <- R6::R6Class("dated_agent",
+    inherit = agent,
+    public = list(
+      born = NULL,
+      initialize = function(..., born = as.Date("2000-01-01")) {
+        super$initialize(...)
+        self$born <- born
+      },
+      as_table = function() {
+        agent_table <- super$as_table()
+        agent_table$born <- self$born
+        agent_table
+      }
+    )
+  )
+  agent_mgr <- agent_manager$new(dated_agent)
+  agent_mgr$add_agent(dated_agent$new(identifier = "a", age = 1), dated_agent$new(identifier = "b", age = 2))
+  states <- agent_mgr$get_states()
+
+  testthat::expect_equal(states$identifier, c("a", "b"))
+  testthat::expect_equal(states$age, c(1, 2))
+  testthat::expect_equal(states$born, as.Date(c("2000-01-01", "2000-01-01")))
+})

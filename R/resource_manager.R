@@ -84,26 +84,10 @@ resource_manager <- R6::R6Class(
 
     #' Returns a data.frame where each row is a resource.
     #'
-    #' @details Subclasses should not have to override this method because it takes all member variables into account
+    #' @details Each row is the data.frame returned by the resource's as_table method.
     #' @return A single data.frame
     get_states = function() {
-      # Allocate the appropriate sized table so that the row can be emplaced instead of appended
-      resource_count <-
-        length(self$resources)
-      resource_fields <-
-        names(self$resource_class$public_fields)
-      state_table <-
-        data.frame(matrix(
-          nrow = resource_count,
-          ncol = length(resource_fields)
-        ))
-      colnames(state_table) <- resource_fields
-      if (resource_count > 0) {
-        for (i in 1:resource_count) {
-          state_table[i, ] <- self$resources[[i]]$as_table()
-        }
-      }
-      state_table
+      states_table(self$resources, names(self$resource_class$public_fields))
     },
 
     #' Loads a csv file of resources into the manager

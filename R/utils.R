@@ -25,3 +25,21 @@ new_from_row <- function(class_generator, row) {
   arguments <- as.list(row)[intersect(names(row), setdiff(argument_names, "..."))]
   do.call(class_generator$new, arguments)
 }
+
+#' Creates a data.frame with one row for each object
+#'
+#' @param objects A list of R6 objects that have an as_table method
+#' @param columns The column names of the data.frame when there are no objects
+#' @return A data.frame of the rows returned by as_table
+#' @noRd
+states_table <- function(objects, columns) {
+  if (length(objects) == 0) {
+    state_table <- data.frame(matrix(nrow = 0, ncol = length(columns)))
+    colnames(state_table) <- columns
+    return(state_table)
+  }
+  rows <- lapply(objects, function(object) object$as_table())
+  columns <- names(rows[[1]])
+  names(columns) <- columns
+  data.frame(lapply(columns, function(column) do.call(c, lapply(rows, `[[`, column))))
+}

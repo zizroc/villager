@@ -89,24 +89,11 @@ agent_manager <- R6::R6Class(
 
     #' Returns a data.frame of agents
     #'
-    #' @details Each row of the data.frame represents a agent object
+    #' @details Each row is the data.frame returned by the agent's as_table method.
     #' @return A single data.frame of all agents
     get_states = function() {
-      # Allocate the appropriate sized table so that the row can be emplaced instead of appended
-      agent_count <- length(self$agents)
-      agent_fields <-
-        names(self$agent_class$public_fields)
-      column_names <-
-        agent_fields[!agent_fields %in% c("children")]
-      state_table <-
-        data.frame(matrix(nrow = agent_count, ncol = length(column_names)))
-      colnames(state_table) <- column_names
-      if (agent_count > 0) {
-        for (i in 1:agent_count) {
-          state_table[i, ] <- self$agents[[i]]$as_table()
-        }
-      }
-      state_table
+      fields <- names(self$agent_class$public_fields)
+      states_table(self$agents, setdiff(fields, "children"))
     },
 
     #' Returns the index of a agent in the internal agent list
