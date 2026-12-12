@@ -97,7 +97,7 @@ Gets a resource given a resource name
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    A resource object
+    A resource object, or NULL when no resource has the name
 Adds a resource to the manager.
   }
 }
@@ -163,7 +163,7 @@ Returns the index of a resource in the internal resource list
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    The index in the list, or R's default return value
+    The index in the list, or NA when no resource has the name
 Returns a data.frame where each row is a resource.
   }
 }
@@ -178,7 +178,7 @@ Returns a data.frame where each row is a resource.
     \if{html}{\out{</div>}}
   }
   \subsection{Details}{
-    Subclasses should not have to override this method because it takes all member variables into account
+    Each row is the data.frame returned by the resource's as_table method.
   }
   \subsection{Returns}{
     A single data.frame

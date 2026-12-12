@@ -80,7 +80,6 @@ test_that("get_living_agents only returns agents that are living", {
   living_agents <- agent_mgr$get_living_agents()
   testthat::expect_length(living_agents, 2)
   testthat::expect_length(agent_mgr$agents, 4)
-
 })
 
 test_that("get_states returns the appropriate agent states", {
@@ -98,17 +97,17 @@ test_that("get_states returns the appropriate agent states", {
 
   states <- agent_mgr$get_states()
 
-  testthat::expect_equal(states[1,]$identifier, agent_1_id)
-  testthat::expect_equal(states[1,]$alive, FALSE)
+  testthat::expect_equal(states[1, ]$identifier, agent_1_id)
+  testthat::expect_equal(states[1, ]$alive, FALSE)
 
-  testthat::expect_equal(states[2,]$identifier, agent_2_id)
-  testthat::expect_equal(states[2,]$alive, TRUE)
+  testthat::expect_equal(states[2, ]$identifier, agent_2_id)
+  testthat::expect_equal(states[2, ]$alive, TRUE)
 
-  testthat::expect_equal(states[3,]$identifier, agent_3_id)
-  testthat::expect_equal(states[3,]$alive, FALSE)
+  testthat::expect_equal(states[3, ]$identifier, agent_3_id)
+  testthat::expect_equal(states[3, ]$alive, FALSE)
 
-  testthat::expect_equal(states[4,]$identifier, agent_4_id)
-  testthat::expect_equal(states[4,]$alive, TRUE)
+  testthat::expect_equal(states[4, ]$identifier, agent_4_id)
+  testthat::expect_equal(states[4, ]$alive, TRUE)
 })
 
 test_that("the manager can load agents from disk", {

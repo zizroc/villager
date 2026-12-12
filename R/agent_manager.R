@@ -38,7 +38,7 @@ agent_manager <- R6::R6Class(
     #'
     #' @description Return the R6 instance of a agent with identifier 'agent_identifier'.
     #' @param agent_identifier The identifier of the requested agent.
-    #' @return An R6 agent object
+    #' @return An R6 agent object, or NULL when no agent has the identifier
     get_agent = function(agent_identifier) {
       for (agent in self$agents) {
         if (agent$identifier == agent_identifier) {
@@ -57,7 +57,7 @@ agent_manager <- R6::R6Class(
           living_agents <- append(living_agents, agent)
         }
       }
-      return(living_agents)
+      living_agents
     },
 
     #' Adds a agent to the manager.
@@ -81,43 +81,32 @@ agent_manager <- R6::R6Class(
     #' @return None
     remove_agent = function(agent_identifier) {
       agent_index <- self$get_agent_index(agent_identifier)
-      self$agents <-
-        self$agents[-agent_index]
+      # Indexing with -NA would replace the agent list with a single NULL
+      if (!is.na(agent_index)) {
+        self$agents <- self$agents[-agent_index]
+      }
     },
 
     #' Returns a data.frame of agents
     #'
-    #' @details Each row of the data.frame represents a agent object
+    #' @details Each row is the data.frame returned by the agent's as_table method.
     #' @return A single data.frame of all agents
     get_states = function() {
-      # Allocate the appropriate sized table so that the row can be emplaced instead of appended
-      agent_count <- length(self$agents)
-      agent_fields <-
-        names(self$agent_class$public_fields)
-      column_names <-
-        agent_fields[!agent_fields %in% c("children")]
-      state_table <-
-        data.frame(matrix(nrow = agent_count, ncol = length(column_names)))
-      colnames(state_table) <- column_names
-      if (agent_count > 0) {
-        for (i in 1:agent_count) {
-          state_table[i, ] <- self$agents[[i]]$as_table()
-        }
-      }
-      return(state_table)
+      fields <- names(self$agent_class$public_fields)
+      states_table(self$agents, setdiff(fields, "children"))
     },
 
     #' Returns the index of a agent in the internal agent list
     #'
     #' @param agent_identifier The identifier of the agent being located
-    #' @return The index in the list, or R's default return value
+    #' @return The index in the list, or NA when no agent has the identifier
     get_agent_index = function(agent_identifier) {
-      for (i in seq_len(length(self$agents))) {
+      for (i in seq_along(self$agents)) {
         if (self$agents[[i]]$identifier == agent_identifier) {
           return(i)
         }
       }
-      return(NA)
+      NA
     },
 
     #' Connects two agents together as mates
@@ -139,14 +128,13 @@ agent_manager <- R6::R6Class(
           total_living_population <- total_living_population + 1
         }
       }
-      return(total_living_population)
+      total_living_population
     },
 
     #' Returns the average age, in years, of all of the agents
     #'
     #' @details This is an *example* of the kind of logic that the manager might handle. In this case,
-    #' the manager is performing calculations about its aggregation (agents). Note that the 364 days needs to
-    #' work better
+    #' the manager is performing calculations about its aggregation (agents).
     #'
     #' @return The average age in years
     get_average_age = function() {
@@ -157,7 +145,7 @@ agent_manager <- R6::R6Class(
       }
       average_age_days <-
         total_age / length(self$agents)
-      return(average_age_days / 364)
+      average_age_days / 365
     },
 
     #' Takes all of the agents in the manager and reconstructs the children
@@ -191,21 +179,7 @@ agent_manager <- R6::R6Class(
     load = function(file_name) {
       agents <- read.csv(file_name, row.names = NULL)
       for (i in seq_len(nrow(agents))) {
-        agents_row <- agents[i, ]
-        new_agent <- agent$new(
-          identifier = agents_row$identifier,
-          first_name = agents_row$first_name,
-          last_name = agents_row$last_name,
-          age = agents_row$age,
-          mother_id = agents_row$mother_id,
-          father_id = agents_row$father_id,
-          partner = agents_row$partner,
-          gender = agents_row$gender,
-          profession = agents_row$profession,
-          alive = agents_row$alive,
-          health = agents_row$health
-        )
-        self$add_agent(new_agent)
+        self$add_agent(new_from_row(self$agent_class, agents[i, ]))
       }
       self$add_children()
     }

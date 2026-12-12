@@ -3,7 +3,7 @@
 #' @docType class
 #' @description Advances one or more villages through time
 #' @field length The total number of time steps that the simulation runs for
-#' @field villages A list of villages that the simulator will run
+#' @field village_mgr The village_manager that contains the villages that the simulator runs
 #' @field writer An instance of a data_writer class for writing village data to disk
 #' @section Methods:
 #' \describe{

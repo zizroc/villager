@@ -21,13 +21,12 @@ test_that("resources are correctly added to the manager", {
   testthat::expect_equal(resource_mgr$get_resources()[[1]]$name, resource_1_name)
   resource_mgr$add_resource(test_resource_2)
   testthat::expect_equal(length(resource_mgr$get_resources()), 2)
-
 })
 
 test_that("the manager returns all rsources", {
   resource_mgr <- resource_manager$new()
 
-  apples  <- resource$new("apple", 5)
+  apples <- resource$new("apple", 5)
   oranges <- resource$new("orange", 10)
   cabbage <- resource$new("cabbage", 20)
 
@@ -102,12 +101,14 @@ test_that("the manager removes resources", {
 })
 
 test_that("the manager can load resources from disk", {
-  resource_mgr <- resource_manager$new()
+  harvest <- R6::R6Class("harvest", inherit = resource)
+  resource_mgr <- resource_manager$new(harvest)
   file_path <- "test-files/test-resources.csv"
   resource_mgr$load(file_path)
 
   # Test that the resources exist with the expected quantities
   corn <- resource_mgr$get_resource("maize")
+  testthat::expect_s3_class(corn, "harvest")
   testthat::expect_equal(corn$quantity, 10)
 
   corn <- resource_mgr$get_resource("salmon")
@@ -118,4 +119,15 @@ test_that("the manager can load resources from disk", {
 
   corn <- resource_mgr$get_resource("trout")
   testthat::expect_equal(corn$quantity, 1)
+})
+
+test_that("an unknown name leaves the resources unchanged and get_resource returns NULL", {
+  resource_mgr <- resource_manager$new()
+  resource_mgr$add_resource(resource$new(name = "corn", quantity = 1))
+
+  resource_mgr$remove_resource("salt")
+
+  testthat::expect_length(resource_mgr$get_resources(), 1)
+  testthat::expect_null(resource_mgr$get_resource("salt"))
+  testthat::expect_true(is.na(resource_mgr$get_resource_index("salt")))
 })

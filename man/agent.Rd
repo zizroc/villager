@@ -170,8 +170,6 @@ Returns a data.frame representation of the agent
 \if{html}{\out{<a id="method-agent-as_table"></a>}}
 \if{latex}{\out{\hypertarget{method-agent-as_table}{}}}
 \subsection{\code{agent$as_table()}}{
-  I hope there's a more scalable way to do this in R; Adding every new attribute to this
-function isn't practical
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{agent$as_table()}

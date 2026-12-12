@@ -48,7 +48,7 @@ resource_expiration <- R6::R6Class("resource",
     #' @param name The name of the resource
     #' @param quantity The quantity present
     #' @param creation_date The date that the resource was created
-    initialize = function(name = NA, quantity = 0, creation_date=NA) {
+    initialize = function(name = NA, quantity = 0, creation_date = NA) {
       self$name <- name
       self$quantity <- quantity
       self$creation_date <- creation_date # New member variable to track the creation date
@@ -59,7 +59,7 @@ resource_expiration <- R6::R6Class("resource",
     #' @return A data.frame of resources
 
     as_table = function() {
-      return(data.frame(name = self$name, quantity = self$quantity))
+      data.frame(name = self$name, quantity = self$quantity)
     }
   )
 )
@@ -73,7 +73,7 @@ The initial condition is a village that has two resource types, corn and rice.
 initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {
   for (i in 1:10) {
     name <- runif(1, 0.0, 100)
-    new_agent <- agent$new(first_name <- name, last_name <- "Smith")
+    new_agent <- agent$new(first_name = name, last_name = "Smith")
     agent_mgr$add_agent(new_agent)
   }
   # Create two new resources at the current date (The first day)
@@ -116,7 +116,7 @@ model <- function(current_state, previous_state, model_data, agent_mgr, resource
 With the required model components complete, we can create a simulation that runs for 15 days. By the end of it, there should be no more corn left, and the rice stocks should still be full.
 ```{r}
 # Create the village and simulation
-coastal_village <- village$new("Expiring_Resources", initial_condition, model, resource_class=)
+coastal_village <- village$new("Expiring_Resources", initial_condition, model, resource_class = )
 simulator <- simulation$new(16, villages = list(coastal_village))
 simulator$run_model()
 ```
@@ -129,23 +129,27 @@ A timeseries of each resource type is plotted below. The _rice_ resource has cle
 time_series_data <- readr::read_csv("results/Expiring_Resources/resources.csv")
 
 # Get unique dates
-unique_step<- sort(unique(time_series_data$step))
+unique_step <- sort(unique(time_series_data$step))
 
 # Get corn & rice quantities and dates
-corn_date_quantities <- dplyr::filter(time_series_data, name=="Corn")
-rice_date_quantities <- dplyr::filter(time_series_data, name=="Rice")
+corn_date_quantities <- dplyr::filter(time_series_data, name == "Corn")
+rice_date_quantities <- dplyr::filter(time_series_data, name == "Rice")
 
 # create data frame for sorted data
 reordered_time_series <- data.frame(step = unique_step, Corn = 0, Rice = 0)
-for (i in 1:nrow(reordered_time_series)){
-  reordered_time_series[i,2] = corn_date_quantities[which(corn_date_quantities$step == reordered_time_series$step[i]),2]
-  reordered_time_series[i,3] = rice_date_quantities[which(rice_date_quantities$step == reordered_time_series$step[i]),2]
+for (i in seq_len(nrow(reordered_time_series))) {
+  step <- reordered_time_series$step[i]
+  reordered_time_series[i, 2] <- corn_date_quantities[which(corn_date_quantities$step == step), 2]
+  reordered_time_series[i, 3] <- rice_date_quantities[which(rice_date_quantities$step == step), 2]
 }
 
 # Plot graph
 matplot(reordered_time_series$step, reordered_time_series[, c("Corn", "Rice")],
-        type = "l", lty = 1, lwd = 2, col = c("#e09f3e", "#2266b8"),
-        main = "Resource Counts", xlab = "Time Step", ylab = "Quantity")
-legend("right", legend = c("Corn", "Rice"), title = "Crop Type",
-       col = c("#e09f3e", "#2266b8"), lty = 1, lwd = 2, bty = "n")
+  type = "l", lty = 1, lwd = 2, col = c("#e09f3e", "#2266b8"),
+  main = "Resource Counts", xlab = "Time Step", ylab = "Quantity"
+)
+legend("right",
+  legend = c("Corn", "Rice"), title = "Crop Type",
+  col = c("#e09f3e", "#2266b8"), lty = 1, lwd = 2, bty = "n"
+)
 ```

@@ -1,3 +1,25 @@
+# villager 2.2.0
+
+## Breaking changes
+
+* villager requires R 4.1.0 or later.
+
+## Improvements
+
+* Recording the state of a village at each step is about 8 times faster for 1000 agents, and a simulation of 500 agents for 20 steps is about 5 times faster. `agent$as_table()` and `resource$as_table()` build their one-row data.frame without calling `data.frame()`, and `get_states()` combines the rows column by column. Fixes GH-101.
+
+## Deprecations
+
+* `village_manager$add_resource()` is renamed to `add_village()`. `add_resource()` still works and gives a deprecation warning. Fixes GH-120.
+
+## Bug fixes
+
+* `get_average_age()` divides by 365 days instead of 364. Fixes GH-119.
+* `set_initial_state()` removes the village's agents, resources and model data before running the initial condition, so running a village again does not add its agents a second time. Fixes GH-118.
+* `agent_manager$load()` and `resource_manager$load()` create objects of the manager's `agent_class` or `resource_class`, and pass every CSV column that matches a constructor argument. Fixes GH-121.
+* `get_states()` builds its table from the `as_table()` method of each agent or resource, so a subclass's table has the columns of the class it inherits from. The extending-agents vignette's `gps_agent` only declares its new fields. Fixes GH-101.
+* `remove_agent()` and `remove_resource()` leave the manager unchanged when no agent or resource has the identifier or name. Fixes GH-122.
+
 # villager 2.1.0
 
 ## Breaking changes

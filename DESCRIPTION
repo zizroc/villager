@@ -1,6 +1,6 @@
 Package: villager
 Title: A Framework for Designing and Running Agent Based Models
-Version: 2.1.0
+Version: 2.2.0
 Authors@R: c(
   person(
     given = "Thomas",
@@ -31,7 +31,7 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: false
 Roxygen: list(markdown = TRUE)
-Depends: R (>= 3.5.0)
+Depends: R (>= 4.1.0)
 Imports:
     readr,
     R6,

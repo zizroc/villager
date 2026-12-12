@@ -192,8 +192,8 @@ Runs the user defined function that sets the initial state of the village
 \if{html}{\out{<a id="method-village-set_initial_state"></a>}}
 \if{latex}{\out{\hypertarget{method-village-set_initial_state}{}}}
 \subsection{\code{village$set_initial_state()}}{
-  Runs the initial condition model and records the resulting agents and resources as the state at
-step 0.
+  Removes the village's agents, resources and model data, then runs the initial condition model and
+records the resulting agents and resources as the state at step 0.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{village$set_initial_state()}

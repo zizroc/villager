@@ -28,9 +28,9 @@ resource <- R6::R6Class("resource",
     #' Returns a data.frame representation of the resource
     #'
     #' @return A data.frame of resources
-
     as_table = function() {
-      return(data.frame(name = self$name, quantity = self$quantity))
+      # Setting the class directly skips the argument checks of data.frame(), which are slow for every resource
+      structure(list(name = self$name, quantity = self$quantity), class = "data.frame", row.names = 1L)
     }
   )
 )

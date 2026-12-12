@@ -9,14 +9,15 @@ test_that("agents are correctly added to the manager", {
   agent_mgr <- agent_manager$new()
   agent_1_id <- "test_identifier_1"
   agent_2_id <- "test_identifier_2"
-  test_agent_1 <- agent$new(identifier = agent_1_id)
-  test_agent_2 <- agent$new(identifier = agent_2_id)
+  test_agent_1 <- agent$new(identifier = agent_1_id, age = 365)
+  test_agent_2 <- agent$new(identifier = agent_2_id, age = 1095)
 
   agent_mgr$add_agent(test_agent_1)
   testthat::expect_equal(length(agent_mgr$agents), 1)
   testthat::expect_equal(agent_mgr$agents[[1]]$identifier, agent_1_id)
   agent_mgr$add_agent(test_agent_2)
   testthat::expect_equal(length(agent_mgr$agents), 2)
+  testthat::expect_equal(agent_mgr$get_average_age(), 2)
 })
 
 test_that("the manager gets the correct agents", {
@@ -80,7 +81,6 @@ test_that("get_living_agents only returns agents that are living", {
   living_agents <- agent_mgr$get_living_agents()
   testthat::expect_length(living_agents, 2)
   testthat::expect_length(agent_mgr$agents, 4)
-
 })
 
 test_that("get_states returns the appropriate agent states", {
@@ -172,17 +172,25 @@ test_that("the agent manager can properly add children to parents", {
 
 
   # Create two children for the first set of parents
-  child1 <- agent$new(identifier = "child1", alive = TRUE, mother_id = mother_1$identifier,
-                      father_id = father_1$identifier)
-  child2 <- agent$new(identifier = "child2", alive = TRUE, mother_id = mother_1$identifier,
-                      father_id = father_1$identifier)
+  child1 <- agent$new(
+    identifier = "child1", alive = TRUE, mother_id = mother_1$identifier,
+    father_id = father_1$identifier
+  )
+  child2 <- agent$new(
+    identifier = "child2", alive = TRUE, mother_id = mother_1$identifier,
+    father_id = father_1$identifier
+  )
   # Create another two for the other parents
-  child3 <- agent$new(identifier = "child3", alive = TRUE, mother_id = mother_2$identifier,
-                      father_id = father_2$identifier)
-  child4 <- agent$new(identifier = "child4", alive = TRUE, mother_id = mother_2$identifier,
-                      father_id = father_2$identifier)
+  child3 <- agent$new(
+    identifier = "child3", alive = TRUE, mother_id = mother_2$identifier,
+    father_id = father_2$identifier
+  )
+  child4 <- agent$new(
+    identifier = "child4", alive = TRUE, mother_id = mother_2$identifier,
+    father_id = father_2$identifier
+  )
 
-  agent_mgr$add_agent(child1,child2, child3, child4)
+  agent_mgr$add_agent(child1, child2, child3, child4)
 
   # Use the agent manager to add the children to the parents
   agent_mgr$add_children()
@@ -190,4 +198,66 @@ test_that("the agent manager can properly add children to parents", {
   testthat::expect_length(father_1$children, 2)
   testthat::expect_length(mother_2$children, 2)
   testthat::expect_length(father_2$children, 2)
+})
+
+test_that("an unknown identifier leaves the agents unchanged and get_agent returns NULL", {
+  agent_mgr <- agent_manager$new()
+  agent_mgr$add_agent(agent$new(identifier = "a1"), agent$new(identifier = "a2"))
+
+  agent_mgr$remove_agent("unknown")
+
+  testthat::expect_length(agent_mgr$agents, 2)
+  testthat::expect_null(agent_mgr$get_agent("unknown"))
+  testthat::expect_true(is.na(agent_mgr$get_agent_index("unknown")))
+})
+
+
+test_that("load creates agents of the manager's agent class", {
+  musician <- R6::R6Class("musician",
+    inherit = agent,
+    public = list(
+      instrument = NA,
+      initialize = function(..., instrument = NA) {
+        super$initialize(...)
+        self$instrument <- instrument
+      }
+    )
+  )
+  file_path <- tempfile(fileext = ".csv")
+  write.csv(data.frame(identifier = "1", first_name = "Jimi", instrument = "guitar", step = 3), file_path,
+    row.names = FALSE
+  )
+  agent_mgr <- agent_manager$new(musician)
+
+  agent_mgr$load(file_path)
+
+  jimi_hendrix <- agent_mgr$get_agent("1")
+  testthat::expect_s3_class(jimi_hendrix, "musician")
+  testthat::expect_equal(jimi_hendrix$first_name, "Jimi")
+  testthat::expect_equal(jimi_hendrix$instrument, "guitar")
+})
+
+test_that("get_states includes the inherited and added columns of a subclass", {
+  dated_agent <- R6::R6Class("dated_agent",
+    inherit = agent,
+    public = list(
+      born = NULL,
+      initialize = function(..., born = as.Date("2000-01-01")) {
+        super$initialize(...)
+        self$born <- born
+      },
+      as_table = function() {
+        agent_table <- super$as_table()
+        agent_table$born <- self$born
+        agent_table
+      }
+    )
+  )
+  agent_mgr <- agent_manager$new(dated_agent)
+  agent_mgr$add_agent(dated_agent$new(identifier = "a", age = 1), dated_agent$new(identifier = "b", age = 2))
+  states <- agent_mgr$get_states()
+
+  testthat::expect_equal(states$identifier, c("a", "b"))
+  testthat::expect_equal(states$age, c(1, 2))
+  testthat::expect_equal(states$born, as.Date(c("2000-01-01", "2000-01-01")))
 })

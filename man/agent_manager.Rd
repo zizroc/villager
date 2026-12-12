@@ -89,7 +89,7 @@ if it exists.}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    An R6 agent object
+    An R6 agent object, or NULL when no agent has the identifier
 Returns a list of all the agents that are currently alive.
   }
 }
@@ -163,7 +163,7 @@ Returns a data.frame of agents
     \if{html}{\out{</div>}}
   }
   \subsection{Details}{
-    Each row of the data.frame represents a agent object
+    Each row is the data.frame returned by the agent's as_table method.
   }
   \subsection{Returns}{
     A single data.frame of all agents
@@ -188,7 +188,7 @@ Returns the index of a agent in the internal agent list
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    The index in the list, or R's default return value
+    The index in the list, or NA when no agent has the identifier
 Connects two agents together as mates
   }
 }
@@ -239,8 +239,7 @@ Returns the average age, in years, of all of the agents
   }
   \subsection{Details}{
     This is an \emph{example} of the kind of logic that the manager might handle. In this case,
-the manager is performing calculations about its aggregation (agents). Note that the 364 days needs to
-work better
+the manager is performing calculations about its aggregation (agents).
   }
   \subsection{Returns}{
     The average age in years

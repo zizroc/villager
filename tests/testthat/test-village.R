@@ -1,7 +1,6 @@
 # Unit tests for the village
 
 test_that("the initial models can properly set village states", {
-
   # Create the function that sets the initial state
   initial_condition <- function(curent_state, model_data, population_manager, resource_mgr) {
     # Set some initial conditions for resource stocks
@@ -24,7 +23,6 @@ test_that("the initial models can properly set village states", {
   salmon_row <- match("salmon", last_record$name)
   salmon_row <- last_record[salmon_row, ]
   testthat::expect_equal(salmon_row$quantity, 6)
-
 })
 
 test_that("the initial condition is properly set", {
@@ -56,11 +54,11 @@ test_that("propagate runs a custom model", {
   }
 
   corn_model <- function(curent_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
-      if (curent_state$step == 3) {
-        # On the third day add 5 corn
-        corn_resource <- resource_mgr$get_resource("corn")
-        corn_resource$quantity <- corn_resource$quantity + 5
-      }
+    if (curent_state$step == 3) {
+      # On the third day add 5 corn
+      corn_resource <- resource_mgr$get_resource("corn")
+      corn_resource$quantity <- corn_resource$quantity + 5
+    }
   }
 
   new_village <- village$new("Test_Village", initial_condition, models = corn_model)
@@ -200,8 +198,7 @@ test_that("previous_state includes agents added and killed in the previous step"
 })
 
 test_that("a village without agents or resources has empty tables with named columns", {
-  initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {
-  }
+  initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {}
   seen <- NULL
   model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
     if (current_state$step == 1) {
@@ -224,6 +221,7 @@ test_that("the initial state tables have a step column of 0", {
     resource_mgr$add_resource(resource$new(name = "corn", quantity = 1))
   }
   new_village <- village$new("Test_Village", initial_condition)
+  new_village$set_initial_state()
   new_village$set_initial_state()
 
   testthat::expect_equal(new_village$current_state$agent_states$step, c(0, 0))

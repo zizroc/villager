@@ -33,13 +33,13 @@ resource_manager <- R6::R6Class(
     #'
     #' @return A list of resources
     get_resources = function() {
-      return(self$resources)
+      self$resources
     },
 
     #' Gets a resource given a resource name
     #'
     #' @param name The name of the requested resource
-    #' @return A resource object
+    #' @return A resource object, or NULL when no resource has the name
     get_resource = function(name) {
       for (res in self$resources) {
         if (res$name == name) {
@@ -64,44 +64,30 @@ resource_manager <- R6::R6Class(
     #' @return None
     remove_resource = function(name) {
       resource_index <- self$get_resource_index(name)
-      self$resources <-
-        self$resources[-resource_index]
+      if (!is.na(resource_index)) {
+        self$resources <- self$resources[-resource_index]
+      }
     },
 
     #' Returns the index of a resource in the internal resource list
     #'
     #' @param name The name of the resource being located
-    #' @return The index in the list, or R's default return value
+    #' @return The index in the list, or NA when no resource has the name
     get_resource_index = function(name) {
-      for (i in seq_len(length(self$resources))) {
+      for (i in seq_along(self$resources)) {
         if (self$resources[[i]]$name == name) {
           return(i)
         }
       }
+      NA
     },
 
     #' Returns a data.frame where each row is a resource.
     #'
-    #' @details Subclasses should not have to override this method because it takes all member variables into account
+    #' @details Each row is the data.frame returned by the resource's as_table method.
     #' @return A single data.frame
     get_states = function() {
-      # Allocate the appropriate sized table so that the row can be emplaced instead of appended
-      resource_count <-
-        length(self$resources)
-      resource_fields <-
-        names(self$resource_class$public_fields)
-      state_table <-
-        data.frame(matrix(
-          nrow = resource_count,
-          ncol = length(resource_fields)
-        ))
-      colnames(state_table) <- resource_fields
-      if (resource_count > 0) {
-        for (i in 1:resource_count) {
-          state_table[i, ] <- self$resources[[i]]$as_table()
-        }
-      }
-      return(state_table)
+      states_table(self$resources, names(self$resource_class$public_fields))
     },
 
     #' Loads a csv file of resources into the manager
@@ -111,11 +97,7 @@ resource_manager <- R6::R6Class(
     load = function(file_name) {
       resources <- read.csv(file_name)
       for (i in seq_len(nrow(resources))) {
-        resource_row <- resources[i, ]
-        self$add_resource(resource$new(
-          name = resource_row$name,
-          quantity = resource_row$quantity
-        ))
+        self$add_resource(new_from_row(self$resource_class, resources[i, ]))
       }
     }
   )
