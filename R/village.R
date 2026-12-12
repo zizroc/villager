@@ -131,10 +131,14 @@ village <- R6::R6Class(
 
     #' Runs the user defined function that sets the initial state of the village
     #'
-    #' @description Runs the initial condition model and records the resulting agents and resources as the state at
-    #' step 0.
+    #' @description Removes the village's agents, resources and model data, then runs the initial condition model and
+    #' records the resulting agents and resources as the state at step 0.
     #' @return None
     set_initial_state = function() {
+      self$agent_mgr$agents <- vector()
+      self$resource_mgr$resources <- vector()
+      self$model_data <- model_data$new()
+      self$previous_state <- village_state$new()
       self$current_state <- village_state$new(step = 0)
       self$initial_condition(
         self$current_state,

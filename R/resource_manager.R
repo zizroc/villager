@@ -113,11 +113,7 @@ resource_manager <- R6::R6Class(
     load = function(file_name) {
       resources <- read.csv(file_name)
       for (i in seq_len(nrow(resources))) {
-        resource_row <- resources[i, ]
-        self$add_resource(resource$new(
-          name = resource_row$name,
-          quantity = resource_row$quantity
-        ))
+        self$add_resource(new_from_row(self$resource_class, resources[i, ]))
       }
     }
   )

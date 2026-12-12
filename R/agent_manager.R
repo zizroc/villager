@@ -147,8 +147,7 @@ agent_manager <- R6::R6Class(
     #' Returns the average age, in years, of all of the agents
     #'
     #' @details This is an *example* of the kind of logic that the manager might handle. In this case,
-    #' the manager is performing calculations about its aggregation (agents). Note that the 364 days needs to
-    #' work better
+    #' the manager is performing calculations about its aggregation (agents).
     #'
     #' @return The average age in years
     get_average_age = function() {
@@ -159,7 +158,7 @@ agent_manager <- R6::R6Class(
       }
       average_age_days <-
         total_age / length(self$agents)
-      return(average_age_days / 364)
+      return(average_age_days / 365)
     },
 
     #' Takes all of the agents in the manager and reconstructs the children
@@ -193,21 +192,7 @@ agent_manager <- R6::R6Class(
     load = function(file_name) {
       agents <- read.csv(file_name, row.names = NULL)
       for (i in seq_len(nrow(agents))) {
-        agents_row <- agents[i, ]
-        new_agent <- agent$new(
-          identifier = agents_row$identifier,
-          first_name = agents_row$first_name,
-          last_name = agents_row$last_name,
-          age = agents_row$age,
-          mother_id = agents_row$mother_id,
-          father_id = agents_row$father_id,
-          partner = agents_row$partner,
-          gender = agents_row$gender,
-          profession = agents_row$profession,
-          alive = agents_row$alive,
-          health = agents_row$health
-        )
-        self$add_agent(new_agent)
+        self$add_agent(new_from_row(self$agent_class, agents[i, ]))
       }
       self$add_children()
     }

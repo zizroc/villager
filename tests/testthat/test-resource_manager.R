@@ -102,12 +102,14 @@ test_that("the manager removes resources", {
 })
 
 test_that("the manager can load resources from disk", {
-  resource_mgr <- resource_manager$new()
+  harvest <- R6::R6Class("harvest", inherit = resource)
+  resource_mgr <- resource_manager$new(harvest)
   file_path <- "test-files/test-resources.csv"
   resource_mgr$load(file_path)
 
   # Test that the resources exist with the expected quantities
   corn <- resource_mgr$get_resource("maize")
+  testthat::expect_s3_class(corn, "harvest")
   testthat::expect_equal(corn$quantity, 10)
 
   corn <- resource_mgr$get_resource("salmon")

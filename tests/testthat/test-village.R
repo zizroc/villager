@@ -225,6 +225,7 @@ test_that("the initial state tables have a step column of 0", {
   }
   new_village <- village$new("Test_Village", initial_condition)
   new_village$set_initial_state()
+  new_village$set_initial_state()
 
   testthat::expect_equal(new_village$current_state$agent_states$step, c(0, 0))
   testthat::expect_equal(new_village$current_state$resource_states$step, 0)
