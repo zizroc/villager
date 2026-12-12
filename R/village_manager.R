@@ -26,7 +26,7 @@ village_manager <- R6::R6Class(
     #'
     #' @return A list of resources
     get_villages = function() {
-      return(self$villages)
+      self$villages
     },
 
     #' Gets a village given a village name

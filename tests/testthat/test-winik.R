@@ -16,7 +16,6 @@ test_that("custom constructor values work", {
   testthat::expect_equal(test_agent$age, 10)
   testthat::expect_equal(test_agent$first_name, first_name)
   testthat::expect_equal(test_agent$health, 80)
-
 })
 
 test_that("is_alive returns true or false", {
@@ -26,25 +25,33 @@ test_that("is_alive returns true or false", {
 })
 
 test_that("get_days_since_last_birth returns the age of the youngest agent", {
-  mother_agent <- agent$new(age = 10000,
-                          first_name = "Mother",
-                          health = 80)
+  mother_agent <- agent$new(
+    age = 10000,
+    first_name = "Mother",
+    health = 80
+  )
 
-  daughter_agent <- agent$new(age = 10,
-                            first_name = "Susan",
-                            health = 100)
+  daughter_agent <- agent$new(
+    age = 10,
+    first_name = "Susan",
+    health = 100
+  )
   mother_agent$add_child(daughter_agent)
   testthat::expect_equal(mother_agent$get_days_since_last_birth(), 10)
 
-  son_agent <- agent$new(age = 1,
-                              first_name = "Garry",
-                              health = 100)
+  son_agent <- agent$new(
+    age = 1,
+    first_name = "Garry",
+    health = 100
+  )
   mother_agent$add_child(son_agent)
   testthat::expect_equal(mother_agent$get_days_since_last_birth(), 1)
 
-  son2_agent <- agent$new(age = 15,
-                         first_name = "Garry",
-                         health = 100)
+  son2_agent <- agent$new(
+    age = 15,
+    first_name = "Garry",
+    health = 100
+  )
   mother_agent$add_child(son2_agent)
   testthat::expect_equal(mother_agent$get_days_since_last_birth(), 1)
 })

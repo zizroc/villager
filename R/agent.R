@@ -94,7 +94,7 @@ agent <- R6::R6Class("agent",
     #' @return A boolean whether the agent is alive (true for yes)
     is_alive = function() {
       # The villager survived the day
-      return(self$alive)
+      self$alive
     },
 
     #' Gets the number of days from the last birth. This is also
@@ -106,7 +106,7 @@ agent <- R6::R6Class("agent",
         # This works because the children list is sorted
         return(self$children[[1]]$age)
       }
-      return(0)
+      0
     },
 
     #' Connects a child to the agent. This method ensures that the
@@ -162,7 +162,7 @@ agent <- R6::R6Class("agent",
         partner = self$partner,
         profession = self$profession
       )
-      return(agent_table)
+      agent_table
     }
   )
 )

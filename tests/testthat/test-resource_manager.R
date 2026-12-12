@@ -21,13 +21,12 @@ test_that("resources are correctly added to the manager", {
   testthat::expect_equal(resource_mgr$get_resources()[[1]]$name, resource_1_name)
   resource_mgr$add_resource(test_resource_2)
   testthat::expect_equal(length(resource_mgr$get_resources()), 2)
-
 })
 
 test_that("the manager returns all rsources", {
   resource_mgr <- resource_manager$new()
 
-  apples  <- resource$new("apple", 5)
+  apples <- resource$new("apple", 5)
   oranges <- resource$new("orange", 10)
   cabbage <- resource$new("cabbage", 20)
 

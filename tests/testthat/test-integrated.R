@@ -8,10 +8,10 @@ test_that("models can add agents each day", {
   }
 
   initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {
-      # Do nothing
-    }
+    # Do nothing
+  }
   # Create a default village
-  plains_village  <- village$new("Test_Village", initial_condition, models = population_model)
+  plains_village <- village$new("Test_Village", initial_condition, models = population_model)
   # Run for 5 days
   new_siumulator <- simulation$new(6, villages = list(plains_village))
   new_siumulator$run_model()
@@ -31,13 +31,14 @@ test_that("models can add and change resource quantities", {
     resource_mgr$add_resource(crop_resource)
   }
 
-  deterministic_crop_stock_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
+  deterministic_crop_stock_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr,
+                                             village_mgr) {
     corn <- resource_mgr$get_resource("corn")
     corn$quantity <- corn$quantity + 3
   }
 
   # Create a default village
-  plains_village  <- village$new("Test_Village", initial_condition, models = deterministic_crop_stock_model)
+  plains_village <- village$new("Test_Village", initial_condition, models = deterministic_crop_stock_model)
   new_siumulator <- simulation$new(3, villages = list(plains_village))
   new_siumulator$run_model()
   last_record <- new_siumulator$village_mgr$get_villages()[[1]]$current_state
@@ -66,12 +67,11 @@ test_that("models can change resoources based on information from the agent_mana
   }
 
   # Create a default village
-  plains_village  <- village$new("Test_Village", initial_condition, models = crop_stock_model)
+  plains_village <- village$new("Test_Village", initial_condition, models = crop_stock_model)
   new_siumulator <- simulation$new(3, villages = list(plains_village))
   new_siumulator$run_model()
 
   # Check to see if the correct number are left
-  record_length <- length(new_siumulator$village_mgr$get_villages()[[1]]$StateRecords)
   last_record <- new_siumulator$village_mgr$get_villages()[[1]]$current_state
   crops <- last_record$resource_states %>% dplyr::filter(name == "crops")
   testthat::expect_equal(crops$quantity, 8)
@@ -97,13 +97,11 @@ test_that("models can have dynamics based on agent behavior", {
   }
 
   # Create a default village
-  plains_village  <- village$new("Test_Village", initial_condition, models = crop_stock_model)
+  plains_village <- village$new("Test_Village", initial_condition, models = crop_stock_model)
   new_siumulator <- simulation$new(3, villages = list(plains_village))
   new_siumulator$run_model()
 
   # Check to see if the correct number are left
-  record_length <- length(new_siumulator$village_mgr$get_villages()[[1]]$StateRecords)
-  last_record <- new_siumulator$village_mgr$get_villages()[[1]]$StateRecords[[record_length]]
   testthat::expect_equal(plains_village$agent_mgr$get_living_population(), 5)
 })
 
@@ -132,14 +130,16 @@ test_that("agents and resources can have properties changed in models", {
   }
 
   # Create a default village
-  plains_village  <- village$new("Test_Village", initial_condition, models = crop_stock_model)
+  plains_village <- village$new("Test_Village", initial_condition, models = crop_stock_model)
   new_siumulator <- simulation$new(4, villages = list(plains_village))
   new_siumulator$run_model()
 
   # Check to see if the correct number are left
   last_record <- new_siumulator$village_mgr$get_villages()[[1]]$current_state
-  testthat::expect_equal(plains_village$resource_mgr$get_resource("marine")$quantity,
-                         50)
+  testthat::expect_equal(
+    plains_village$resource_mgr$get_resource("marine")$quantity,
+    50
+  )
   testthat::expect_equal(plains_village$agent_mgr$get_living_population(), 2)
   testthat::expect_equal(plains_village$agent_mgr$get_living_population(), 2)
 })
@@ -166,18 +166,18 @@ test_that("agents profession can change based on age", {
         living_agent$profession <- "Fisher"
       } else if (living_agent$age >= 5113 && living_agent$age <= 14610 && living_agent$gender == "Female") {
         living_agent$profession <- "Farmer"
-        } else if (living_agent$age >= 5113 && living_agent$age <= 5113 && living_agent$gender == "Female") {
-          living_agent$profession <- "Fisher"
-        } else if (living_agent$age < 5000 && living_agent$age > 3288) {
-          living_agent$profession <- "Farmer"
-        } else if (living_agent$age < 3287) {
-          living_agent$profession <- "Child"
-        }
+      } else if (living_agent$age >= 5113 && living_agent$age <= 5113 && living_agent$gender == "Female") {
+        living_agent$profession <- "Fisher"
+      } else if (living_agent$age < 5000 && living_agent$age > 3288) {
+        living_agent$profession <- "Farmer"
+      } else if (living_agent$age < 3287) {
+        living_agent$profession <- "Child"
       }
     }
+  }
 
   # Create a default village
-  plains_village  <- village$new("Test_Village", initial_condition, models = agent_model)
+  plains_village <- village$new("Test_Village", initial_condition, models = agent_model)
   # Run the simulationn for a year so that the agents get assigned new professions
   new_siumulator <- simulation$new(364, villages = list(plains_village))
   new_siumulator$run_model()

@@ -1,9 +1,9 @@
 test_that("the first example properly sets the profession of the agents", {
   initial_condition <- function(current_state, model_data, agent_mgr, resource_mgr) {
     # Create the initial villagers
-    mother <- agent$new(first_name="Kirsten", last_name="Taylor", age=9125)
-    father <- agent$new(first_name="Joshua", last_name="Thompson", age=7300)
-    daughter <- agent$new(first_name="Mariylyyn", last_name="Thompson", age=10220)
+    mother <- agent$new(first_name = "Kirsten", last_name = "Taylor", age = 9125)
+    father <- agent$new(first_name = "Joshua", last_name = "Thompson", age = 7300)
+    daughter <- agent$new(first_name = "Mariylyyn", last_name = "Thompson", age = 10220)
     daughter$mother_id <- mother$identifier
     daughter$father_id <- father$identifier
 
@@ -12,8 +12,8 @@ test_that("the first example properly sets the profession of the agents", {
     agent_mgr$add_agent(mother, father, daughter)
 
     # Create the resources
-    corn_resource <- resource$new(name="corn", quantity = 10)
-    fish_resource <- resource$new(name="fish", quantity = 15)
+    corn_resource <- resource$new(name = "corn", quantity = 10)
+    fish_resource <- resource$new(name = "fish", quantity = 15)
 
     # Add the resources to the manager
     resource_mgr$add_resource(corn_resource, fish_resource)
@@ -22,7 +22,7 @@ test_that("the first example properly sets the profession of the agents", {
   test_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
     print(paste("Step:", current_state$step))
     for (agent in agent_mgr$get_living_agents()) {
-      agent$age <- agent$age+1
+      agent$age <- agent$age + 1
       if (agent$age >= 4383) {
         agent$profession <- "Farmer"
       }
@@ -49,7 +49,7 @@ test_that("the second example", {
 
   model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
     current_day <- current_state$step
-    if((current_day%%2) == 0) {
+    if ((current_day %% 2) == 0) {
       # Then it's an even day
       # Create two new agents whose first names are random numbers
       for (i in 1:2) {

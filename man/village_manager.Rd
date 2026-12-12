@@ -14,6 +14,7 @@ This object manages all of the villages. It acts as an interface to them
 \item{\code{get_villages()}}{Gets all of the villages that the manager has}
 \item{\code{get_village()}}{Retrieves a specific village from the manager, by name}
 \item{\code{add_village()}}{Adds a village to the manager}
+\item{\code{add_resource()}}{Deprecated. Use add_village() instead.}
 }
 }
 
@@ -31,6 +32,7 @@ Creates a new, village manager}
     \item \href{#method-village_manager-initialize}{\code{village_manager$new()}}
     \item \href{#method-village_manager-get_villages}{\code{village_manager$get_villages()}}
     \item \href{#method-village_manager-get_village}{\code{village_manager$get_village()}}
+    \item \href{#method-village_manager-add_village}{\code{village_manager$add_village()}}
     \item \href{#method-village_manager-add_resource}{\code{village_manager$add_resource()}}
     \item \href{#method-village_manager-clone}{\code{village_manager$clone()}}
   }
@@ -87,7 +89,29 @@ Gets a village given a village name
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    A village object
+    A village object, or NULL when no village has the name
+Adds a village to the manager.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-village_manager-add_village"></a>}}
+\if{latex}{\out{\hypertarget{method-village_manager-add_village}{}}}
+\subsection{\code{village_manager$add_village()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{village_manager$add_village(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{The villages to add}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    None
 Adds a village to the manager.
   }
 }
@@ -96,6 +120,7 @@ Adds a village to the manager.
 \if{html}{\out{<a id="method-village_manager-add_resource"></a>}}
 \if{latex}{\out{\hypertarget{method-village_manager-add_resource}{}}}
 \subsection{\code{village_manager$add_resource()}}{
+  Deprecated. Use add_village() instead.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{village_manager$add_resource(...)}

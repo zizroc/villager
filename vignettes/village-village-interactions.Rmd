@@ -15,7 +15,6 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup}
-
 library(villager)
 ```
 
@@ -36,7 +35,7 @@ Village A starts with a female only population.
 ```{r}
 initial_condition_a <- function(current_state, model_data, agent_mgr, resource_mgr) {
   for (i in 1:20) {
-    test_agent <- villager::agent$new(gender="female", health=100)
+    test_agent <- villager::agent$new(gender = "female", health = 100)
     agent_mgr$add_agent(test_agent)
   }
 }
@@ -49,7 +48,7 @@ Village B starts with an only male population.
 ```{r}
 initial_condition_b <- function(current_state, model_data, agent_mgr, resource_mgr) {
   for (i in 1:20) {
-    test_agent <- villager::agent$new(gender="male", health=100)
+    test_agent <- villager::agent$new(gender = "male", health = 100)
     agent_mgr$add_agent(test_agent)
   }
 }
@@ -67,13 +66,13 @@ Each day, there will be a 10% chance that a female agent moves to Village B
 village_a_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
   # Start by finding the pointer to Village B. Use the name of the village
   for (village in village_mgr$get_villages()) {
-    if(village$name == "village_b")  {
-        village_b <- village
+    if (village$name == "village_b") {
+      village_b <- village
     }
   }
-  
+
   for (agent_to_move in agent_mgr$get_living_agents()) {
-    if(agent_to_move$gender == 'female') {
+    if (agent_to_move$gender == "female") {
       transfer_chance <- runif(1, 0, 10)
       if (transfer_chance >= 6) {
         # Add the agent to Village B
@@ -93,14 +92,14 @@ Each day, there's a chance that a male agent moves to Village A.
 ```{r}
 village_b_model <- function(current_state, previous_state, model_data, agent_mgr, resource_mgr, village_mgr) {
   # Start by finding the pointer to Village A. Use the name of the village
-    for (village in village_mgr$get_villages()) {
-    if(village$name == "village_a")  {
-        village_a <- village
+  for (village in village_mgr$get_villages()) {
+    if (village$name == "village_a") {
+      village_a <- village
     }
   }
-  
+
   for (agent_to_move in agent_mgr$get_living_agents()) {
-    if(agent_to_move$gender == 'male') {
+    if (agent_to_move$gender == "male") {
       transfer_chance <- runif(1, 0, 10)
       if (transfer_chance >= 6) {
         # Add the agent to Village A
@@ -117,8 +116,8 @@ village_b_model <- function(current_state, previous_state, model_data, agent_mgr
 Finally, we'll create and run a simulation with a duration of 10 days.
 
 ```{r}
-village_a <- village$new(name="village_a", initial_condition_a, village_a_model)
-village_b <- village$new(name="village_b", initial_condition_b, village_b_model)
+village_a <- village$new(name = "village_a", initial_condition_a, village_a_model)
+village_b <- village$new(name = "village_b", initial_condition_b, village_b_model)
 simulator <- simulation$new(10, list(village_a, village_b))
 simulator$run_model()
 ```
@@ -135,31 +134,31 @@ village_a_agents <- readr::read_csv("results/village_a/agents.csv", show_col_typ
 
 # Show number of agents of gender Female in Village A
 print("Village A Female counts")
-data_a<-village_a_agents[village_a_agents$step == 1, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_a_agents[village_a_agents$step == 2, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_a_agents[village_a_agents$step == 3, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_a_agents[village_a_agents$step == 4, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_a_agents[village_a_agents$step == 5, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_a_agents[village_a_agents$step == 6, ]
+data_a <- village_a_agents[village_a_agents$step == 1, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_a_agents[village_a_agents$step == 2, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_a_agents[village_a_agents$step == 3, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_a_agents[village_a_agents$step == 4, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_a_agents[village_a_agents$step == 5, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_a_agents[village_a_agents$step == 6, ]
 
-# Show village A Male counts. 
+# Show village A Male counts.
 print("Village A Male counts")
-data_a<-village_a_agents[village_a_agents$step == 1, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_a_agents[village_a_agents$step == 2, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_a_agents[village_a_agents$step == 3, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_a_agents[village_a_agents$step == 4, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_a_agents[village_a_agents$step == 5, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_a_agents[village_a_agents$step == 6, ]
+data_a <- village_a_agents[village_a_agents$step == 1, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_a_agents[village_a_agents$step == 2, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_a_agents[village_a_agents$step == 3, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_a_agents[village_a_agents$step == 4, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_a_agents[village_a_agents$step == 5, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_a_agents[village_a_agents$step == 6, ]
 ```
 
 ### Village B
@@ -173,29 +172,29 @@ Note that Village A is run _before_ Village B. For this reason, the first time s
 village_b_agents <- readr::read_csv("results/village_b/agents.csv", show_col_types = FALSE)
 # Show number of agents of gender Female in Village B
 print("Village B Female counts")
-data_a<-village_b_agents[village_b_agents$step == 1, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_b_agents[village_b_agents$step == 2, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_b_agents[village_b_agents$step == 3, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_b_agents[village_b_agents$step == 4, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_b_agents[village_b_agents$step == 5, ]
-print(nrow(data_a[data_a$gender == 'female', ]))
-data_a<-village_b_agents[village_b_agents$step == 6, ]
+data_a <- village_b_agents[village_b_agents$step == 1, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_b_agents[village_b_agents$step == 2, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_b_agents[village_b_agents$step == 3, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_b_agents[village_b_agents$step == 4, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_b_agents[village_b_agents$step == 5, ]
+print(nrow(data_a[data_a$gender == "female", ]))
+data_a <- village_b_agents[village_b_agents$step == 6, ]
 
-# Show village B Male counts. 
+# Show village B Male counts.
 print("Village B Male counts")
-data_a<-village_b_agents[village_b_agents$step == 1, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_b_agents[village_b_agents$step == 2, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_b_agents[village_b_agents$step == 3, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_b_agents[village_b_agents$step == 4, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_b_agents[village_b_agents$step == 5, ]
-print(nrow(data_a[data_a$gender == 'male', ]))
-data_a<-village_b_agents[village_b_agents$step == 6, ]
+data_a <- village_b_agents[village_b_agents$step == 1, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_b_agents[village_b_agents$step == 2, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_b_agents[village_b_agents$step == 3, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_b_agents[village_b_agents$step == 4, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_b_agents[village_b_agents$step == 5, ]
+print(nrow(data_a[data_a$gender == "male", ]))
+data_a <- village_b_agents[village_b_agents$step == 6, ]
 ```

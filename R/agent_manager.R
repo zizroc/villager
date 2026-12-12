@@ -57,7 +57,7 @@ agent_manager <- R6::R6Class(
           living_agents <- append(living_agents, agent)
         }
       }
-      return(living_agents)
+      living_agents
     },
 
     #' Adds a agent to the manager.
@@ -106,7 +106,7 @@ agent_manager <- R6::R6Class(
           state_table[i, ] <- self$agents[[i]]$as_table()
         }
       }
-      return(state_table)
+      state_table
     },
 
     #' Returns the index of a agent in the internal agent list
@@ -114,12 +114,12 @@ agent_manager <- R6::R6Class(
     #' @param agent_identifier The identifier of the agent being located
     #' @return The index in the list, or NA when no agent has the identifier
     get_agent_index = function(agent_identifier) {
-      for (i in seq_len(length(self$agents))) {
+      for (i in seq_along(self$agents)) {
         if (self$agents[[i]]$identifier == agent_identifier) {
           return(i)
         }
       }
-      return(NA)
+      NA
     },
 
     #' Connects two agents together as mates
@@ -141,7 +141,7 @@ agent_manager <- R6::R6Class(
           total_living_population <- total_living_population + 1
         }
       }
-      return(total_living_population)
+      total_living_population
     },
 
     #' Returns the average age, in years, of all of the agents
@@ -158,7 +158,7 @@ agent_manager <- R6::R6Class(
       }
       average_age_days <-
         total_age / length(self$agents)
-      return(average_age_days / 365)
+      average_age_days / 365
     },
 
     #' Takes all of the agents in the manager and reconstructs the children
