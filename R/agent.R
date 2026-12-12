@@ -142,25 +142,28 @@ agent <- R6::R6Class("agent",
 
     #' Returns a data.frame representation of the agent
     #'
-    #' @description I hope there's a more scalable way to do this in R; Adding every new attribute to this
-    #' function isn't practical
     #' @details The village_state holds a copy of all of the villagers at each timestep; this method is used to turn
     #' the agent properties into the object inserted in the village_state.
     #' @export
     #' @return A data.frame representation of the agent
     as_table = function() {
-      agent_table <- data.frame(
-        age = self$age,
-        alive = self$alive,
-        father_id = self$father_id,
-        first_name = self$first_name,
-        gender = self$gender,
-        health = self$health,
-        identifier = self$identifier,
-        last_name = self$last_name,
-        mother_id = self$mother_id,
-        partner = self$partner,
-        profession = self$profession
+      # Setting the class directly skips the argument checks of data.frame(), which are slow for every agent
+      agent_table <- structure(
+        list(
+          age = self$age,
+          alive = self$alive,
+          father_id = self$father_id,
+          first_name = self$first_name,
+          gender = self$gender,
+          health = self$health,
+          identifier = self$identifier,
+          last_name = self$last_name,
+          mother_id = self$mother_id,
+          partner = self$partner,
+          profession = self$profession
+        ),
+        class = "data.frame",
+        row.names = 1L
       )
       agent_table
     }

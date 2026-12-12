@@ -163,7 +163,7 @@ Returns a data.frame of agents
     \if{html}{\out{</div>}}
   }
   \subsection{Details}{
-    Each row of the data.frame represents a agent object
+    Each row is the data.frame returned by the agent's as_table method.
   }
   \subsection{Returns}{
     A single data.frame of all agents

@@ -178,7 +178,7 @@ Returns a data.frame where each row is a resource.
     \if{html}{\out{</div>}}
   }
   \subsection{Details}{
-    Subclasses should not have to override this method because it takes all member variables into account
+    Each row is the data.frame returned by the resource's as_table method.
   }
   \subsection{Returns}{
     A single data.frame
