@@ -31,7 +31,7 @@ village_manager <- R6::R6Class(
     #' Gets a village given a village name
     #'
     #' @param name The name of the requested village
-    #' @return A village object
+    #' @return A village object, or NULL when no village has the name
     get_village = function(name) {
       for (village in self$villages) {
         if (village$name == name) {

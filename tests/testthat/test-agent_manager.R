@@ -191,3 +191,14 @@ test_that("the agent manager can properly add children to parents", {
   testthat::expect_length(mother_2$children, 2)
   testthat::expect_length(father_2$children, 2)
 })
+
+test_that("an unknown identifier leaves the agents unchanged and get_agent returns NULL", {
+  agent_mgr <- agent_manager$new()
+  agent_mgr$add_agent(agent$new(identifier = "a1"), agent$new(identifier = "a2"))
+
+  agent_mgr$remove_agent("unknown")
+
+  testthat::expect_length(agent_mgr$agents, 2)
+  testthat::expect_null(agent_mgr$get_agent("unknown"))
+  testthat::expect_true(is.na(agent_mgr$get_agent_index("unknown")))
+})

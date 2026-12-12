@@ -119,3 +119,14 @@ test_that("the manager can load resources from disk", {
   corn <- resource_mgr$get_resource("trout")
   testthat::expect_equal(corn$quantity, 1)
 })
+
+test_that("an unknown name leaves the resources unchanged and get_resource returns NULL", {
+  resource_mgr <- resource_manager$new()
+  resource_mgr$add_resource(resource$new(name = "corn", quantity = 1))
+
+  resource_mgr$remove_resource("salt")
+
+  testthat::expect_length(resource_mgr$get_resources(), 1)
+  testthat::expect_null(resource_mgr$get_resource("salt"))
+  testthat::expect_true(is.na(resource_mgr$get_resource_index("salt")))
+})

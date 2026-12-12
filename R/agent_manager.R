@@ -38,7 +38,7 @@ agent_manager <- R6::R6Class(
     #'
     #' @description Return the R6 instance of a agent with identifier 'agent_identifier'.
     #' @param agent_identifier The identifier of the requested agent.
-    #' @return An R6 agent object
+    #' @return An R6 agent object, or NULL when no agent has the identifier
     get_agent = function(agent_identifier) {
       for (agent in self$agents) {
         if (agent$identifier == agent_identifier) {
@@ -81,8 +81,10 @@ agent_manager <- R6::R6Class(
     #' @return None
     remove_agent = function(agent_identifier) {
       agent_index <- self$get_agent_index(agent_identifier)
-      self$agents <-
-        self$agents[-agent_index]
+      # Indexing with -NA would replace the agent list with a single NULL
+      if (!is.na(agent_index)) {
+        self$agents <- self$agents[-agent_index]
+      }
     },
 
     #' Returns a data.frame of agents
@@ -110,7 +112,7 @@ agent_manager <- R6::R6Class(
     #' Returns the index of a agent in the internal agent list
     #'
     #' @param agent_identifier The identifier of the agent being located
-    #' @return The index in the list, or R's default return value
+    #' @return The index in the list, or NA when no agent has the identifier
     get_agent_index = function(agent_identifier) {
       for (i in seq_len(length(self$agents))) {
         if (self$agents[[i]]$identifier == agent_identifier) {
