@@ -9,14 +9,15 @@ test_that("agents are correctly added to the manager", {
   agent_mgr <- agent_manager$new()
   agent_1_id <- "test_identifier_1"
   agent_2_id <- "test_identifier_2"
-  test_agent_1 <- agent$new(identifier = agent_1_id)
-  test_agent_2 <- agent$new(identifier = agent_2_id)
+  test_agent_1 <- agent$new(identifier = agent_1_id, age = 365)
+  test_agent_2 <- agent$new(identifier = agent_2_id, age = 1095)
 
   agent_mgr$add_agent(test_agent_1)
   testthat::expect_equal(length(agent_mgr$agents), 1)
   testthat::expect_equal(agent_mgr$agents[[1]]$identifier, agent_1_id)
   agent_mgr$add_agent(test_agent_2)
   testthat::expect_equal(length(agent_mgr$agents), 2)
+  testthat::expect_equal(agent_mgr$get_average_age(), 2)
 })
 
 test_that("the manager gets the correct agents", {
@@ -201,4 +202,29 @@ test_that("an unknown identifier leaves the agents unchanged and get_agent retur
   testthat::expect_length(agent_mgr$agents, 2)
   testthat::expect_null(agent_mgr$get_agent("unknown"))
   testthat::expect_true(is.na(agent_mgr$get_agent_index("unknown")))
+})
+
+
+test_that("load creates agents of the manager's agent class", {
+  musician <- R6::R6Class("musician",
+    inherit = agent,
+    public = list(
+      instrument = NA,
+      initialize = function(..., instrument = NA) {
+        super$initialize(...)
+        self$instrument <- instrument
+      }
+    )
+  )
+  file_path <- tempfile(fileext = ".csv")
+  write.csv(data.frame(identifier = "1", first_name = "Jimi", instrument = "guitar", step = 3), file_path,
+            row.names = FALSE)
+  agent_mgr <- agent_manager$new(musician)
+
+  agent_mgr$load(file_path)
+
+  jimi_hendrix <- agent_mgr$get_agent("1")
+  testthat::expect_s3_class(jimi_hendrix, "musician")
+  testthat::expect_equal(jimi_hendrix$first_name, "Jimi")
+  testthat::expect_equal(jimi_hendrix$instrument, "guitar")
 })
