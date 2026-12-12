@@ -4,7 +4,7 @@ title: "villager"
 abstract: "An extensible framework for designing and running agent-based models in R."
 type: software
 license: MIT
-version: 2.1.0
+version: 2.2.0
 repository-code: "https://github.com/zizroc/villager"
 url: "https://villager.run"
 authors:

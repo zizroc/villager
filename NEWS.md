@@ -1,4 +1,4 @@
-# villager (development version)
+# villager 2.2.0
 
 ## Breaking changes
 
