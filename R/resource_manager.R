@@ -39,7 +39,7 @@ resource_manager <- R6::R6Class(
     #' Gets a resource given a resource name
     #'
     #' @param name The name of the requested resource
-    #' @return A resource object
+    #' @return A resource object, or NULL when no resource has the name
     get_resource = function(name) {
       for (res in self$resources) {
         if (res$name == name) {
@@ -64,20 +64,22 @@ resource_manager <- R6::R6Class(
     #' @return None
     remove_resource = function(name) {
       resource_index <- self$get_resource_index(name)
-      self$resources <-
-        self$resources[-resource_index]
+      if (!is.na(resource_index)) {
+        self$resources <- self$resources[-resource_index]
+      }
     },
 
     #' Returns the index of a resource in the internal resource list
     #'
     #' @param name The name of the resource being located
-    #' @return The index in the list, or R's default return value
+    #' @return The index in the list, or NA when no resource has the name
     get_resource_index = function(name) {
       for (i in seq_len(length(self$resources))) {
         if (self$resources[[i]]$name == name) {
           return(i)
         }
       }
+      return(NA)
     },
 
     #' Returns a data.frame where each row is a resource.
