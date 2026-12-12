@@ -8,6 +8,7 @@
 #'   \item{\code{get_villages()}}{Gets all of the villages that the manager has}
 #'   \item{\code{get_village()}}{Retrieves a specific village from the manager, by name}
 #'   \item{\code{add_village()}}{Adds a village to the manager}
+#'   \item{\code{add_resource()}}{Deprecated. Use add_village() instead.}
 #'   }
 village_manager <- R6::R6Class(
   "village_manager",
@@ -44,10 +45,20 @@ village_manager <- R6::R6Class(
     #'
     #' @param ... The villages to add
     #' @return None
-    add_resource = function(...) {
+    add_village = function(...) {
       for (new_village in list(...)) {
         self$villages <- append(self$villages, new_village)
       }
+    },
+
+    #' Adds a village to the manager.
+    #'
+    #' @description Deprecated. Use add_village() instead.
+    #' @param ... The villages to add
+    #' @return None
+    add_resource = function(...) {
+      .Deprecated("add_village", package = "villager")
+      self$add_village(...)
     }
   )
 )
